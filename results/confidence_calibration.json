@@ -1,0 +1,102 @@
+{
+  "model": "B_restricted",
+  "threshold": 0.85,
+  "selection_rule": "highest leaf-confidence cut referring <= 15% of applicants whose referred group is >= 3 points less accurate; chosen on repetitions 1-5",
+  "candidates_on_selection_reps": [
+    {
+      "threshold": 0.8,
+      "pct_referred": 1.7666666666666668,
+      "referred_accuracy": 0.8679245283018868,
+      "autoquote_accuracy": 0.9312860536138445,
+      "referred_mae": 2511.5712227756544,
+      "autoquote_mae": 1796.3137077466554,
+      "share_of_misclassifications_caught": 3.341288782816229
+    },
+    {
+      "threshold": 0.85,
+      "pct_referred": 10.0,
+      "referred_accuracy": 0.875,
+      "autoquote_accuracy": 0.9362962962962963,
+      "referred_mae": 2478.610831772709,
+      "autoquote_mae": 1734.5431562980334,
+      "share_of_misclassifications_caught": 17.899761336515514
+    },
+    {
+      "threshold": 0.9,
+      "pct_referred": 19.400000000000002,
+      "referred_accuracy": 0.904639175257732,
+      "autoquote_accuracy": 0.9363110008271298,
+      "referred_mae": 2153.1454120764192,
+      "autoquote_mae": 1726.1038634028234,
+      "share_of_misclassifications_caught": 26.49164677804296
+    },
+    {
+      "threshold": 0.95,
+      "pct_referred": 52.03333333333333,
+      "referred_accuracy": 0.9144778987828315,
+      "autoquote_accuracy": 0.9471855455177206,
+      "referred_mae": 2005.553695597952,
+      "autoquote_mae": 1595.6778684559415,
+      "share_of_misclassifications_caught": 63.72315035799523
+    }
+  ],
+  "evaluation_reps_6_10": {
+    "threshold": 0.85,
+    "pct_referred": 10.716666666666667,
+    "referred_accuracy": 0.8926905132192846,
+    "autoquote_accuracy": 0.9359716259100243,
+    "referred_mae": 2118.0802783147883,
+    "autoquote_mae": 1738.010303807455,
+    "share_of_misclassifications_caught": 16.74757281553398
+  },
+  "pct_referred": 10.716666666666667,
+  "referred_accuracy": 0.8926905132192846,
+  "referred_mae": 2118.0802783147883,
+  "autoquote_mae": 1738.010303807455,
+  "auc_confidence_detects_misclassification": 0.5804710885887415,
+  "confidence_buckets_rep1": [
+    {
+      "bucket": "<80%",
+      "n": "19",
+      "accuracy": "0.895",
+      "mae": "3120.857",
+      "share": "1.6"
+    },
+    {
+      "bucket": "80-85%",
+      "n": "113",
+      "accuracy": "0.894",
+      "mae": "2277.468",
+      "share": "9.4"
+    },
+    {
+      "bucket": "85-90%",
+      "n": "91",
+      "accuracy": "0.956",
+      "mae": "1362.1",
+      "share": "7.6"
+    },
+    {
+      "bucket": "90-95%",
+      "n": "419",
+      "accuracy": "0.907",
+      "mae": "2195.989",
+      "share": "34.9"
+    },
+    {
+      "bucket": "95-99%",
+      "n": "450",
+      "accuracy": "0.947",
+      "mae": "1369.491",
+      "share": "37.5"
+    },
+    {
+      "bucket": "99%+",
+      "n": "108",
+      "accuracy": "0.963",
+      "mae": "2178.44",
+      "share": "9.0"
+    }
+  ],
+  "limitation": "Leaf confidence is a weak signal of which customers will be misclassified (AUC about 0.58), so the referral rule catches only a minority of tier errors. It is a triage filter, not a safeguard against every mistake."
+}

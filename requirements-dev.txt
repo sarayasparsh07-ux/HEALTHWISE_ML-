@@ -1,0 +1,8 @@
+# Extra packages for re-executing the notebook and regenerating the report.
+-r requirements.txt
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+python-docx==1.2.0
+pytest==9.1.1
+pypdf==6.17.0

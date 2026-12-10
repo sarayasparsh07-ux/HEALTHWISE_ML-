@@ -1,0 +1,109 @@
+{
+  "build_timestamp_utc": "2026-11-06T08:56:03Z",
+  "recommended_model": "B_restricted",
+  "pricing_mode": "hard",
+  "models": {
+    "healthwise_model.joblib": {
+      "model_version": "A_analytical",
+      "label": "Model A - analytical (includes sex, region)",
+      "recommended": false,
+      "features": [
+        "age",
+        "bmi",
+        "children",
+        "exercise_freq",
+        "sex",
+        "smoker",
+        "region"
+      ],
+      "stage1": "DecisionTreeClassifier(max_depth=4, min_samples_leaf=20)",
+      "stage1_selection": "inner 4-fold CV over depth x min leaf, monotonicity gate",
+      "stage1_inner_cv_accuracy": 0.9308333333333334,
+      "stage2": "LinearRegression per tier (Low, Medium, High)",
+      "pricing_mode": "hard",
+      "premium": "predicted cost x 1.23",
+      "interval": {
+        "coverage_target": 0.8,
+        "offsets_by_predicted_tier": {
+          "Low": {
+            "low": -579.2539485726138,
+            "high": 1017.2317108216121,
+            "n_residuals": 307
+          },
+          "Medium": {
+            "low": -1366.2183157476338,
+            "high": 1359.2047600570695,
+            "n_residuals": 638
+          },
+          "High": {
+            "low": -3165.9465654799205,
+            "high": 2365.05001175325,
+            "n_residuals": 255
+          }
+        }
+      },
+      "trained_on_rows": 1200,
+      "random_state": 42,
+      "repeated_cv": {
+        "MAE_mean": 1788.203072346912,
+        "improvement_pct": 71.14864421442863,
+        "improvement_CI95": [
+          67.57315010057077,
+          74.44735115234896
+        ],
+        "tier_accuracy_mean": 0.93075
+      },
+      "monotonicity_violations_on_grid": 0
+    },
+    "healthwise_model_restricted.joblib": {
+      "model_version": "B_restricted",
+      "label": "Model B - restricted (sex and region removed)",
+      "recommended": true,
+      "features": [
+        "age",
+        "bmi",
+        "children",
+        "exercise_freq",
+        "smoker"
+      ],
+      "stage1": "DecisionTreeClassifier(max_depth=4, min_samples_leaf=20)",
+      "stage1_selection": "inner 4-fold CV over depth x min leaf, monotonicity gate",
+      "stage1_inner_cv_accuracy": 0.9308333333333334,
+      "stage2": "LinearRegression per tier (Low, Medium, High)",
+      "pricing_mode": "hard",
+      "premium": "predicted cost x 1.23",
+      "interval": {
+        "coverage_target": 0.8,
+        "offsets_by_predicted_tier": {
+          "Low": {
+            "low": -614.331965292201,
+            "high": 1094.966281095556,
+            "n_residuals": 307
+          },
+          "Medium": {
+            "low": -1392.843903183406,
+            "high": 1397.7306703861177,
+            "n_residuals": 638
+          },
+          "High": {
+            "low": -3273.4421802354263,
+            "high": 2569.4990842619954,
+            "n_residuals": 255
+          }
+        }
+      },
+      "trained_on_rows": 1200,
+      "random_state": 42,
+      "repeated_cv": {
+        "MAE_mean": 1793.8455299604962,
+        "improvement_pct": 70.97816939654399,
+        "improvement_CI95": [
+          67.40749582149729,
+          74.28410624980154
+        ],
+        "tier_accuracy_mean": 0.93075
+      },
+      "monotonicity_violations_on_grid": 0
+    }
+  }
+}

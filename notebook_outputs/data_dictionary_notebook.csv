@@ -1,0 +1,28 @@
+Column,Layer,Description
+customer_id,Raw,Unique customer reference
+age,Raw,"Age in years as supplied (year-difference convention, see A6)"
+sex,Raw,male / female
+bmi,Cleaned,Body Mass Index; 18 missing values median-imputed
+weight_kg,Raw,"Weight in kg; redundant with bmi, not a model feature"
+children,Raw,Number of dependents
+smoker,Raw,yes / no
+region,Raw,north / south / east / west
+exercise_freq,Cleaned,Workouts per week 0-7; 18 missing values median-imputed
+smoker_score,Engineered,Metric score 0-100 (100 = non-smoker)
+age_score,Engineered,Metric score 0-100 (100 = age 18)
+bmi_score,Engineered,Metric score 0-100 (100 = WHO healthy band)
+exercise_score,Engineered,Metric score 0-100 (100 = 7 workouts/week)
+health_score,Engineered,"SUM(metric score x weight), 0-100, HIGHER = HEALTHIER"
+health_band,Engineered,Poor / Fair / Good / Excellent band over health_score
+age_group,Engineered,Age band 18-29 / 30-39 / 40-49 / 50-64
+bmi_category,Engineered,WHO BMI category
+annual_charge,Target,Observed annual medical charge (Stage-2 target)
+risk_tier,Target,Observed risk tier (Stage-1 target); never used at prediction time
+predicted_tier,Model output,Stage-1 predicted risk tier (out-of-fold)
+predicted_cost,Model output,Stage-2 predicted annual claim cost (out-of-fold)
+interval_low,Model output,Lower bound of the estimated 80% prediction interval for the cost
+interval_high,Model output,Upper bound of the estimated 80% prediction interval for the cost
+final_premium,Model output,Estimated premium = predicted_cost x 1.23 (15% expense + 8% profit loading)
+model_drivers,Model output,"Top Stage-2 attributions (exact additive, USD vs tier average)"
+profile_indicators,Rule-based,Fixed-threshold profile indicators; NOT model output
+premium_explanation,Model output,Explanation from the predicted tier's decision path and the model attributions

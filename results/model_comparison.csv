@@ -1,0 +1,36 @@
+task,model,metric,cv_mean,cv_sd,train,test_once
+"Stage 1 classification (single split, train-only CV)",Logistic Regression,accuracy,0.7760416666666667,0.024650332429581756,0.7864583333333334,
+"Stage 1 classification (single split, train-only CV)",Decision Tree (d=3),accuracy,0.8916666666666668,0.018162078931419474,0.8947916666666667,
+"Stage 1 classification (single split, train-only CV)",Decision Tree (d=4),accuracy,0.9166666666666666,0.02282177322938195,0.9322916666666666,0.9458333333333333
+"Stage 1 classification (single split, train-only CV)",Decision Tree (d=5),accuracy,0.9041666666666666,0.01965412735845125,0.9364583333333333,
+"Stage 1 classification (single split, train-only CV)",Decision Tree (d=10),accuracy,0.8635416666666667,0.016601434844280435,0.984375,
+"Stage 1 classification (single split, train-only CV)",Decision Tree (unpruned),accuracy,0.85,0.007654655446197434,1.0,
+"Stage 1 classification (single split, train-only CV)",Random Forest,accuracy,0.9229166666666668,0.024071291683940316,1.0,
+"Stage 1 classification (single split, train-only CV)",Gradient Boosting,accuracy,0.915625,0.017860862707794006,0.95,
+"Stage 1 classification (single split, train-only CV)",SVM (RBF),accuracy,0.8260416666666668,0.028451042257807643,0.8677083333333333,
+"Global regression (single split, train-only CV)",Linear Regression,R2,0.6866261054940777,0.03107595754255788,0.6977253998967285,0.7153475670644518
+"Global regression (single split, train-only CV)",Ridge (tuned),R2,0.6867416522373032,0.030851711660576348,0.6976379341204189,0.7150095987579957
+"Global regression (single split, train-only CV)",Lasso (tuned),R2,0.688119549544546,0.031238776232196185,0.6970550665547655,0.7160452934214386
+"Global regression (single split, train-only CV)",Decision Tree Reg (d=5),R2,0.8424215460694375,0.04965342421984945,0.9124046836958977,0.8983995852886911
+"Global regression (single split, train-only CV)",Random Forest Reg,R2,0.8657038353969757,0.0469913846779337,0.982468000198053,0.9115603338690664
+"Global regression (single split, train-only CV)",Gradient Boosting Reg,R2,0.8700836638136084,0.04658915406601033,0.9359263895701979,0.9066745210340239
+Repeated nested CV 10x5 (final engine),A_analytical | Flat regression,MAE,6197.986277099658,16.393421456286664,,
+Repeated nested CV 10x5 (final engine),"A_analytical | Two-stage, hard routing",MAE,1788.203072346912,39.085433609854206,,
+Repeated nested CV 10x5 (final engine),"A_analytical | Two-stage, weighted (raw tree prob.)",MAE,2047.6077252748014,36.65804579216959,,
+Repeated nested CV 10x5 (final engine),"A_analytical | Two-stage, weighted (calibrated prob.)",MAE,2155.222402505397,28.29750119987612,,
+Repeated nested CV 10x5 (final engine),A_analytical | Oracle tier (BENCHMARK ONLY),MAE,836.5829452284572,5.765811481693529,,
+Repeated nested CV 10x5 (final engine),B_restricted | Flat regression,MAE,6181.021295558383,9.760301488559167,,
+Repeated nested CV 10x5 (final engine),"B_restricted | Two-stage, hard routing",MAE,1793.8455299604962,37.40927685966236,,
+Repeated nested CV 10x5 (final engine),"B_restricted | Two-stage, weighted (raw tree prob.)",MAE,2045.5378252321182,36.45621137471452,,
+Repeated nested CV 10x5 (final engine),"B_restricted | Two-stage, weighted (calibrated prob.)",MAE,2154.032773300384,28.096954227299598,,
+Repeated nested CV 10x5 (final engine),B_restricted | Oracle tier (BENCHMARK ONLY),MAE,841.062246075986,4.058899445173809,,
+Repeated nested CV 10x5 (original engine),A_analytical | Flat regression,MAE,6197.986277099658,16.393421456286664,,
+Repeated nested CV 10x5 (original engine),"A_analytical | Two-stage, hard routing",MAE,1870.805475434429,45.14179212328889,,
+Repeated nested CV 10x5 (original engine),"A_analytical | Two-stage, weighted (raw tree prob.)",MAE,2085.770231877815,43.628380317043685,,
+Repeated nested CV 10x5 (original engine),"A_analytical | Two-stage, weighted (calibrated prob.)",MAE,2309.7861138732765,36.76431759777286,,
+Repeated nested CV 10x5 (original engine),A_analytical | Oracle tier (BENCHMARK ONLY),MAE,836.5829452284572,5.765811481693529,,
+Repeated nested CV 10x5 (original engine),B_restricted | Flat regression,MAE,6181.021295558383,9.760301488559167,,
+Repeated nested CV 10x5 (original engine),"B_restricted | Two-stage, hard routing",MAE,1869.5745305569853,37.685614094383226,,
+Repeated nested CV 10x5 (original engine),"B_restricted | Two-stage, weighted (raw tree prob.)",MAE,2086.903191208926,29.581195067488228,,
+Repeated nested CV 10x5 (original engine),"B_restricted | Two-stage, weighted (calibrated prob.)",MAE,2306.537773234631,31.226827149924393,,
+Repeated nested CV 10x5 (original engine),B_restricted | Oracle tier (BENCHMARK ONLY),MAE,841.062246075986,4.058899445173809,,

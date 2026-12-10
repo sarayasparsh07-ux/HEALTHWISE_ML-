@@ -1,0 +1,3744 @@
+{
+  "build_id": "e03ec86e02a3",
+  "rows": {
+    "Dataset cleaning": {
+      "status": "PASS",
+      "evidence": "1203 raw -> 3 exact duplicates removed -> 1200 clean; 36 missing values median-imputed; 0 remain"
+    },
+    "Dataset schema": {
+      "status": "PASS",
+      "evidence": "enriched 1200 x 37; dictionary 43 fields, 37 flagged in the export = its columns exactly; five stage schemas recorded"
+    },
+    "Health Score": {
+      "status": "PASS",
+      "evidence": "weights sum to 1.000000; range 10.15-99.87; absent from every model's inputs"
+    },
+    "Classification leakage prevention": {
+      "status": "PASS",
+      "evidence": "selection, depth/leaf tuning and calibration on the 960 training rows (single split) and inside each outer training fold (repeated CV); test scored once"
+    },
+    "Regression leakage prevention": {
+      "status": "PASS",
+      "evidence": "every Ridge/Lasso alpha (global + 3 tiers) is the training-fold CV argmax; candidate CV mean and sd recorded"
+    },
+    "Repeated nested CV": {
+      "status": "PASS",
+      "evidence": "50 outer folds (10 x 5); every customer scored once per repetition; identical splits for flat, two-stage, Model A and Model B; improvement 71.1% (95% CI 67.6-74.4%)"
+    },
+    "Two-stage cross-fitting": {
+      "status": "PASS",
+      "evidence": "each outer-fold engine is fitted only on that fold's training rows; routing uses the predicted tier; the oracle column is labelled BENCHMARK"
+    },
+    "Probability-weighted pricing": {
+      "status": "PASS",
+      "evidence": "weighted (calibrated) vs hard: +367 MAE (95% CI +308 to +427); decision: Hard routing retained."
+    },
+    "Monotonicity": {
+      "status": "PASS",
+      "evidence": "81 adjacent premium decreases before correction -> 0 after, over 864 Model A profiles and the Model B grid"
+    },
+    "Prediction interval coverage": {
+      "status": "PASS",
+      "evidence": "target 80%; observed 80.5% out-of-fold (repetitions 80.1-80.8%)"
+    },
+    "Individual explanations": {
+      "status": "PASS",
+      "evidence": "1200/1200 present; 0 contradict the predicted tier; 0 cite the observed tier; 0 imply the Health Score is a model input; 0 cite features absent from B_restricted"
+    },
+    "Model A/B comparison": {
+      "status": "PASS",
+      "evidence": "same 50 splits; B vs A MAE +0.32% (95% CI -0.41 to +1.08); recommended B_restricted"
+    },
+    "Age reconciliation": {
+      "status": "PASS",
+      "evidence": "exact DOB arithmetic at 2026-06-30; 582 of 1200 differ from stored age by 1 year"
+    },
+    "Premium calculations": {
+      "status": "PASS",
+      "evidence": "1200/1200 premiums finite, positive, = cost x 1.23"
+    },
+    "Pytest suite": {
+      "status": "PASS",
+      "evidence": "24 passed, 0 failed, 0 skipped (tests/test_healthwise_core.py)"
+    },
+    "GitHub Actions": {
+      "status": "Not run",
+      "evidence": "workflow configured (push + pull_request: pinned install, pytest); it has not run because the project is not in a GitHub repository - no badge is shown; its install-and-test steps were reproduced locally in a fresh environment and passed (see 'Clean install and browser test')"
+    },
+    "Dashboard runtime": {
+      "status": "PASS",
+      "evidence": "Streamlit AppTest: 7 scenarios (default (recommended model), light, dark mode, Model A, Model B, borderline applicant (referral path), explorer search, sidebar filter: smokers only); 0 exceptions, 0 error messages; 8 tabs rendered each time"
+    },
+    "Streamlit deployment": {
+      "status": "Pending",
+      "evidence": "deployment-ready (pinned requirements, relative paths, app tested from a fresh unzip); not deployed: no Streamlit Community Cloud account access from this environment - see DEPLOYMENT.md"
+    },
+    "Executive brief": {
+      "status": "PASS",
+      "evidence": "reports/HealthWise_Executive_Brief.pdf: 2 page(s) (required 2); build ID e03ec86e02a3 present"
+    },
+    "Model card": {
+      "status": "PASS",
+      "evidence": "reports/HealthWise_Model_Card.pdf: 1 page(s) (required 1); build ID e03ec86e02a3 present"
+    },
+    "Report synchronization": {
+      "status": "PASS",
+      "evidence": "reports/HealthWise_Final_Report.pdf: 53 pages; contains build ID and the build's headline and coverage figures: {'e03ec86e02a3': True, '71.1%': True, '80.5%': True}"
+    },
+    "Notebook execution": {
+      "status": "PASS",
+      "evidence": "67 code cells executed top to bottom in one run (sequential execution counts), 0 errors"
+    },
+    "Reproducibility": {
+      "status": "PASS",
+      "evidence": "independent rebuild in an empty folder: 0 values in results.json differ beyond floating-point rounding (build timestamps and file paths excluded); 587 value(s) differ only by floating-point rounding (largest relative difference 1.7e-09: /permutation_importance_global/sex_male/mean = 0.0013048832084512907 vs 0.0013048832084512723)"
+    },
+    "Cross-document consistency": {
+      "status": "PASS",
+      "evidence": "6 documents (README, CHANGELOG, notebook markdown, report, brief, model card) quote the current headline; 0 superseded single-split figures appear without a qualifier"
+    },
+    "Clean install and browser test": {
+      "status": "PASS",
+      "evidence": "fresh Python 3.13.18 virtual environment: pinned requirements installed (ok); pytest 24 passed in 15.22s; app served by `streamlit run` and all 8/8 tabs opened in headless Chromium with no exception or JavaScript error - the steps of the GitHub Actions workflow, reproduced locally"
+    }
+  },
+  "details": {
+    "pytest_summary": "24 passed in 10.10s",
+    "apptest": [
+      {
+        "scenario": "default (recommended model), light",
+        "exceptions": 0,
+        "errors": 0,
+        "tabs": 8,
+        "messages": []
+      },
+      {
+        "scenario": "dark mode",
+        "exceptions": 0,
+        "errors": 0,
+        "tabs": 8,
+        "messages": []
+      },
+      {
+        "scenario": "Model A",
+        "exceptions": 0,
+        "errors": 0,
+        "tabs": 8,
+        "messages": []
+      },
+      {
+        "scenario": "Model B",
+        "exceptions": 0,
+        "errors": 0,
+        "tabs": 8,
+        "messages": []
+      },
+      {
+        "scenario": "borderline applicant (referral path)",
+        "exceptions": 0,
+        "errors": 0,
+        "tabs": 8,
+        "messages": []
+      },
+      {
+        "scenario": "explorer search",
+        "exceptions": 0,
+        "errors": 0,
+        "tabs": 8,
+        "messages": []
+      },
+      {
+        "scenario": "sidebar filter: smokers only",
+        "exceptions": 0,
+        "errors": 0,
+        "tabs": 8,
+        "messages": []
+      }
+    ],
+    "notebook": {
+      "code_cells": 67,
+      "errors": 0,
+      "sequential_execution": true
+    },
+    "reproducibility": {
+      "differences": [],
+      "floating_point_rounding": [
+        [
+          "/permutation_importance_global/sex_male/mean",
+          0.0013048832084512907,
+          0.0013048832084512723,
+          1.8431436932253575e-17
+        ],
+        [
+          "/permutation_importance_global/sex_male/std",
+          0.0009097198598485928,
+          0.0009097198598485959,
+          3.0357660829594124e-18
+        ],
+        [
+          "/permutation_importance_global/region_south/std",
+          0.0031125631711119445,
+          0.003112563171111942,
+          2.6020852139652106e-18
+        ],
+        [
+          "/permutation_importance_global/age/mean",
+          0.31346738207699865,
+          0.31346738207699876,
+          1.1102230246251565e-16
+        ],
+        [
+          "/permutation_importance_global/age/std",
+          0.034354368773303605,
+          0.034354368773303626,
+          2.0816681711721685e-17
+        ],
+        [
+          "/permutation_importance_global/children/mean",
+          0.0016768899678724673,
+          0.0016768899678724894,
+          2.211772431870429e-17
+        ],
+        [
+          "/permutation_importance_global/children/std",
+          0.0010600204050557947,
+          0.0010600204050558084,
+          1.3660947373317356e-17
+        ],
+        [
+          "/permutation_importance_global/bmi/mean",
+          0.22247589219351036,
+          0.22247589219351044,
+          8.326672684688674e-17
+        ],
+        [
+          "/permutation_importance_global/bmi/std",
+          0.031356329085614726,
+          0.03135632908561472,
+          6.938893903907228e-18
+        ],
+        [
+          "/permutation_importance_global/exercise_freq/std",
+          0.00018902375081270156,
+          0.00018902375081268722,
+          1.4338573731120796e-17
+        ],
+        [
+          "/permutation_importance_global/region_north/std",
+          0.0019782985479865757,
+          0.001978298547986564,
+          1.1709383462843448e-17
+        ],
+        [
+          "/permutation_importance_global/smoker_yes/mean",
+          0.8425256286178048,
+          0.8425256286178037,
+          1.1102230246251565e-15
+        ],
+        [
+          "/permutation_importance_global/smoker_yes/std",
+          0.061549767123290515,
+          0.06154976712329046,
+          5.551115123125783e-17
+        ],
+        [
+          "/permutation_importance_global/region_west/mean",
+          0.0007895822586761802,
+          0.0007895822586761839,
+          3.686287386450715e-18
+        ],
+        [
+          "/permutation_importance_global/region_west/std",
+          0.001513946945972599,
+          0.0015139469459726008,
+          1.734723475976807e-18
+        ],
+        [
+          "/health_weight_diagnostics/abs_std_coefficients/age",
+          5792.090761137466,
+          5792.090761137464,
+          3.14047116759724e-16
+        ],
+        [
+          "/health_weight_diagnostics/abs_std_coefficients/exercise_freq",
+          180.81483894322784,
+          180.81483894322764,
+          1.100307735668171e-15
+        ],
+        [
+          "/health_weight_diagnostics/abs_std_coefficients/bmi",
+          4926.312947246538,
+          4926.312947246539,
+          1.846197575168812e-16
+        ],
+        [
+          "/health_weight_diagnostics/std_coefficients/age",
+          5792.090761137466,
+          5792.090761137464,
+          3.14047116759724e-16
+        ],
+        [
+          "/health_weight_diagnostics/std_coefficients/exercise_freq",
+          180.81483894322784,
+          180.81483894322764,
+          1.100307735668171e-15
+        ],
+        [
+          "/health_weight_diagnostics/std_coefficients/bmi",
+          4926.312947246538,
+          4926.312947246539,
+          1.846197575168812e-16
+        ],
+        [
+          "/end_to_end/predicted_tier/MAE",
+          1534.7674289417614,
+          1534.7674289417616,
+          1.4814861923412633e-16
+        ],
+        [
+          "/end_to_end/MAE_correct",
+          799.3189467349147,
+          799.3189467349148,
+          1.4222962959405367e-16
+        ],
+        [
+          "/end_to_end/global/MAE",
+          6166.747028311802,
+          6166.747028311804,
+          2.9496741072640044e-16
+        ],
+        [
+          "/end_to_end/oracle_tier/MAE",
+          816.4757196570189,
+          816.475719657019,
+          1.3924092901301833e-16
+        ],
+        [
+          "/end_to_end/oracle_tier/RMSE",
+          1174.8130057276878,
+          1174.813005727688,
+          1.9354031180680973e-16
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[0]/cv_r2_std",
+          0.031075725574742374,
+          0.031075725574742412,
+          3.8163916471489756e-17
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[1]/cv_r2_std",
+          0.031073638675534383,
+          0.031073638675534487,
+          1.0408340855860843e-16
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[2]/cv_r2_mean",
+          0.6866512200114728,
+          0.686651220011473,
+          2.220446049250313e-16
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[2]/cv_r2_std",
+          0.031052848706631345,
+          0.031052848706631466,
+          1.214306433183765e-16
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[3]/cv_r2_mean",
+          0.6867416522373032,
+          0.6867416522373033,
+          1.1102230246251565e-16
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[3]/cv_r2_std",
+          0.030851711660576348,
+          0.030851711660576448,
+          1.0061396160665481e-16
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[4]/cv_r2_mean",
+          0.6847726226957904,
+          0.6847726226957909,
+          4.440892098500626e-16
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[4]/cv_r2_std",
+          0.030031417295338193,
+          0.030031417295338276,
+          8.326672684688674e-17
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[5]/cv_r2_mean",
+          0.6785779443067469,
+          0.6785779443067473,
+          4.440892098500626e-16
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[5]/cv_r2_std",
+          0.029048032412473227,
+          0.02904803241247325,
+          2.42861286636753e-17
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[6]/cv_r2_mean",
+          0.6594232502468982,
+          0.6594232502468989,
+          6.661338147750939e-16
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[6]/cv_r2_std",
+          0.027138551269569402,
+          0.027138551269569423,
+          2.0816681711721685e-17
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[7]/cv_r2_mean",
+          0.5868424726278694,
+          0.58684247262787,
+          6.661338147750939e-16
+        ],
+        [
+          "/global_alpha_tuning/ridge/candidates[7]/cv_r2_std",
+          0.02243386523505591,
+          0.022433865235055913,
+          3.469446951953614e-18
+        ],
+        [
+          "/global_alpha_tuning/ridge/selected_cv_r2",
+          0.6867416522373032,
+          0.6867416522373033,
+          1.1102230246251565e-16
+        ],
+        [
+          "/global_alpha_tuning/lasso/candidates[0]/cv_r2_mean",
+          0.6866263693100368,
+          0.6866263693100367,
+          1.1102230246251565e-16
+        ],
+        [
+          "/global_alpha_tuning/lasso/candidates[0]/cv_r2_std",
+          0.03107597821425322,
+          0.031075978214253196,
+          2.42861286636753e-17
+        ],
+        [
+          "/global_alpha_tuning/lasso/candidates[2]/cv_r2_mean",
+          0.686652052738827,
+          0.6866520527388271,
+          1.1102230246251565e-16
+        ],
+        [
+          "/global_alpha_tuning/lasso/candidates[2]/cv_r2_std",
+          0.031077668489486957,
+          0.031077668489486933,
+          2.42861286636753e-17
+        ],
+        [
+          "/global_alpha_tuning/lasso/candidates[3]/cv_r2_std",
+          0.031090187443638097,
+          0.031090187443638072,
+          2.42861286636753e-17
+        ],
+        [
+          "/global_alpha_tuning/lasso/candidates[4]/cv_r2_std",
+          0.031168860012327073,
+          0.031168860012327104,
+          3.122502256758253e-17
+        ],
+        [
+          "/global_alpha_tuning/lasso/candidates[5]/cv_r2_std",
+          0.031238776232196185,
+          0.03123877623219621,
+          2.42861286636753e-17
+        ],
+        [
+          "/global_alpha_tuning/lasso/candidates[6]/cv_r2_std",
+          0.030819375471661175,
+          0.03081937547166117,
+          3.469446951953614e-18
+        ],
+        [
+          "/alpha_sweeps/Medium/ridge_candidates[0]/cv_r2_std",
+          0.04483219923060288,
+          0.0448321992306029,
+          2.0816681711721685e-17
+        ],
+        [
+          "/alpha_sweeps/Medium/ridge_candidates[1]/cv_r2_mean",
+          0.7790248589143086,
+          0.7790248589143085,
+          1.1102230246251565e-16
+        ],
+        [
+          "/alpha_sweeps/Medium/ridge_candidates[1]/cv_r2_std",
+          0.04480955616147669,
+          0.044809556161476694,
+          6.938893903907228e-18
+        ],
+        [
+          "/alpha_sweeps/Medium/ridge_candidates[2]/cv_r2_mean",
+          0.7790137069828689,
+          0.779013706982869,
+          1.1102230246251565e-16
+        ],
+        [
+          "/alpha_sweeps/Medium/ridge_candidates[2]/cv_r2_std",
+          0.04458525689551529,
+          0.0445852568955153,
+          6.938893903907228e-18
+        ],
+        [
+          "/alpha_sweeps/Medium/ridge_candidates[3]/cv_r2_mean",
+          0.7768269735459271,
+          0.7768269735459272,
+          1.1102230246251565e-16
+        ],
+        [
+          "/alpha_sweeps/Medium/ridge_candidates[3]/cv_r2_std",
+          0.04252949576291455,
+          0.042529495762914586,
+          3.469446951953614e-17
+        ],
+        [
+          "/alpha_sweeps/Medium/ridge_candidates[4]/cv_r2_std",
+          0.03611892377345801,
+          0.03611892377345803,
+          2.0816681711721685e-17
+        ],
+        [
+          "/alpha_sweeps/Medium/ridge_candidates[5]/cv_r2_mean",
+          0.6826380822221948,
+          0.6826380822221949,
+          1.1102230246251565e-16
+        ],
+        [
+          "/alpha_sweeps/Medium/ridge_candidates[5]/cv_r2_std",
+          0.031764289545876866,
+          0.03176428954587694,
+          7.632783294297951e-17
+        ],
+        [
+          "/alpha_sweeps/Medium/ridge_candidates[6]/cv_r2_std",
+          0.0278946099815059,
+          0.027894609981505808,
+          9.367506770274758e-17
+        ],
+        [
+          "/alpha_sweeps/Medium/ridge_candidates[7]/cv_r2_std",
+          0.022385193556163516,
+          0.02238519355616351,
+          6.938893903907228e-18
+        ],
+        [
+          "/alpha_sweeps/Medium/lasso_candidates[0]/cv_r2_std",
+          0.044834238329627726,
+          0.044834238329627706,
+          2.0816681711721685e-17
+        ],
+        [
+          "/alpha_sweeps/Medium/lasso_candidates[2]/cv_r2_std",
+          0.0447785621116578,
+          0.04477856211165784,
+          3.469446951953614e-17
+        ],
+        [
+          "/alpha_sweeps/Medium/lasso_candidates[5]/cv_r2_std",
+          0.035072772138142694,
+          0.03507277213814268,
+          1.3877787807814457e-17
+        ],
+        [
+          "/alpha_sweeps/Medium/lasso_candidates[6]/cv_r2_std",
+          0.020736653738423087,
+          0.020736653738423132,
+          4.5102810375396984e-17
+        ],
+        [
+          "/alpha_sweeps/Medium/best_ridge/cv_r2_mean",
+          0.7790248589143086,
+          0.7790248589143085,
+          1.1102230246251565e-16
+        ],
+        [
+          "/alpha_sweeps/Medium/best_ridge/cv_r2_std",
+          0.04480955616147669,
+          0.044809556161476694,
+          6.938893903907228e-18
+        ],
+        [
+          "/alpha_sweeps/High/ridge_candidates[0]/cv_r2_std",
+          0.046267798083808556,
+          0.0462677980838086,
+          4.163336342344337e-17
+        ],
+        [
+          "/alpha_sweeps/High/ridge_candidates[1]/cv_r2_std",
+          0.046042735808048504,
+          0.04604273580804861,
+          1.0408340855860843e-16
+        ],
+        [
+          "/alpha_sweeps/High/ridge_candidates[2]/cv_r2_std",
+          0.04388099866657705,
+          0.043880998666576986,
+          6.245004513516506e-17
+        ],
+        [
+          "/alpha_sweeps/High/ridge_candidates[3]/cv_r2_mean",
+          0.7595672579753626,
+          0.7595672579753627,
+          1.1102230246251565e-16
+        ],
+        [
+          "/alpha_sweeps/High/ridge_candidates[3]/cv_r2_std",
+          0.029701725575646678,
+          0.02970172557564668,
+          3.469446951953614e-18
+        ],
+        [
+          "/alpha_sweeps/High/ridge_candidates[4]/cv_r2_mean",
+          0.6695016917751142,
+          0.6695016917751141,
+          1.1102230246251565e-16
+        ],
+        [
+          "/alpha_sweeps/High/ridge_candidates[4]/cv_r2_std",
+          0.03373804528580041,
+          0.03373804528580039,
+          2.0816681711721685e-17
+        ],
+        [
+          "/alpha_sweeps/High/ridge_candidates[6]/cv_r2_std",
+          0.05013561165661227,
+          0.05013561165661228,
+          1.3877787807814457e-17
+        ],
+        [
+          "/alpha_sweeps/High/ridge_candidates[7]/cv_r2_mean",
+          0.23582025713314744,
+          0.23582025713314742,
+          2.7755575615628914e-17
+        ],
+        [
+          "/alpha_sweeps/High/ridge_candidates[7]/cv_r2_std",
+          0.047638942170768785,
+          0.04763894217076879,
+          6.938893903907228e-18
+        ],
+        [
+          "/alpha_sweeps/High/lasso_candidates[0]/cv_r2_std",
+          0.046291487876731194,
+          0.04629148787673118,
+          1.3877787807814457e-17
+        ],
+        [
+          "/alpha_sweeps/High/lasso_candidates[1]/cv_r2_mean",
+          0.7642415039792614,
+          0.7642415039792615,
+          1.1102230246251565e-16
+        ],
+        [
+          "/alpha_sweeps/High/lasso_candidates[1]/cv_r2_std",
+          0.04627875540903517,
+          0.0462787554090352,
+          2.7755575615628914e-17
+        ],
+        [
+          "/alpha_sweeps/High/lasso_candidates[2]/cv_r2_std",
+          0.04615082053947856,
+          0.046150820539478554,
+          6.938893903907228e-18
+        ],
+        [
+          "/alpha_sweeps/High/lasso_candidates[3]/cv_r2_std",
+          0.04492773905371799,
+          0.04492773905371801,
+          2.0816681711721685e-17
+        ],
+        [
+          "/alpha_sweeps/High/lasso_candidates[5]/cv_r2_std",
+          0.04108682350379206,
+          0.04108682350379207,
+          1.3877787807814457e-17
+        ],
+        [
+          "/alpha_sweeps/High/lasso_candidates[6]/cv_r2_mean",
+          0.761604414062597,
+          0.7616044140625972,
+          1.1102230246251565e-16
+        ],
+        [
+          "/alpha_sweeps/High/lasso_candidates[6]/cv_r2_std",
+          0.042534329816180265,
+          0.04253432981618034,
+          7.632783294297951e-17
+        ],
+        [
+          "/alpha_sweeps/High/lasso_candidates[7]/cv_r2_mean",
+          0.6828636315496084,
+          0.6828636315496082,
+          2.220446049250313e-16
+        ],
+        [
+          "/alpha_sweeps/High/lasso_candidates[7]/cv_r2_std",
+          0.046050263024078504,
+          0.04605026302407848,
+          2.0816681711721685e-17
+        ],
+        [
+          "/alpha_sweeps/High/best_lasso/cv_r2_std",
+          0.04108682350379206,
+          0.04108682350379207,
+          1.3877787807814457e-17
+        ],
+        [
+          "/alpha_sweeps/High/best_ridge/cv_r2_std",
+          0.04388099866657705,
+          0.043880998666576986,
+          6.245004513516506e-17
+        ],
+        [
+          "/alpha_sweeps/Low/ridge_candidates[0]/cv_r2_std",
+          0.07072495817099558,
+          0.07072495817099561,
+          2.7755575615628914e-17
+        ],
+        [
+          "/alpha_sweeps/Low/ridge_candidates[2]/cv_r2_std",
+          0.07042936109670003,
+          0.07042936109670002,
+          1.3877787807814457e-17
+        ],
+        [
+          "/alpha_sweeps/Low/ridge_candidates[3]/cv_r2_std",
+          0.06777561629154141,
+          0.06777561629154145,
+          4.163336342344337e-17
+        ],
+        [
+          "/alpha_sweeps/Low/ridge_candidates[4]/cv_r2_std",
+          0.05654883782089409,
+          0.0565488378208941,
+          6.938893903907228e-18
+        ],
+        [
+          "/alpha_sweeps/Low/ridge_candidates[5]/cv_r2_std",
+          0.04558238485492523,
+          0.04558238485492527,
+          4.163336342344337e-17
+        ],
+        [
+          "/alpha_sweeps/Low/ridge_candidates[6]/cv_r2_mean",
+          0.5864772194457634,
+          0.5864772194457633,
+          1.1102230246251565e-16
+        ],
+        [
+          "/alpha_sweeps/Low/ridge_candidates[6]/cv_r2_std",
+          0.03453918264580878,
+          0.034539182645808825,
+          4.163336342344337e-17
+        ],
+        [
+          "/alpha_sweeps/Low/ridge_candidates[7]/cv_r2_mean",
+          0.38880220402020227,
+          0.38880220402020216,
+          1.1102230246251565e-16
+        ],
+        [
+          "/alpha_sweeps/Low/ridge_candidates[7]/cv_r2_std",
+          0.028126295928999814,
+          0.028126295928999817,
+          3.469446951953614e-18
+        ],
+        [
+          "/alpha_sweeps/Low/lasso_candidates[0]/cv_r2_mean",
+          0.7684760098182246,
+          0.7684760098182248,
+          2.220446049250313e-16
+        ],
+        [
+          "/alpha_sweeps/Low/lasso_candidates[0]/cv_r2_std",
+          0.0707275308458193,
+          0.07072753084581926,
+          4.163336342344337e-17
+        ],
+        [
+          "/alpha_sweeps/Low/lasso_candidates[1]/cv_r2_std",
+          0.07072378688348539,
+          0.07072378688348538,
+          1.3877787807814457e-17
+        ],
+        [
+          "/alpha_sweeps/Low/lasso_candidates[3]/cv_r2_std",
+          0.07028403824410089,
+          0.07028403824410091,
+          2.7755575615628914e-17
+        ],
+        [
+          "/alpha_sweeps/Low/lasso_candidates[5]/cv_r2_std",
+          0.06498254347305664,
+          0.06498254347305663,
+          1.3877787807814457e-17
+        ],
+        [
+          "/alpha_sweeps/Low/lasso_candidates[6]/cv_r2_mean",
+          0.5244771929306113,
+          0.5244771929306115,
+          1.1102230246251565e-16
+        ],
+        [
+          "/alpha_sweeps/Low/lasso_candidates[6]/cv_r2_std",
+          0.0674077503034576,
+          0.06740775030345746,
+          1.3877787807814457e-16
+        ],
+        [
+          "/alpha_sweeps/Low/lasso_candidates[7]/cv_r2_mean",
+          0.08709882436184191,
+          0.08709882436184194,
+          2.7755575615628914e-17
+        ],
+        [
+          "/alpha_sweeps/Low/lasso_candidates[7]/cv_r2_std",
+          0.04233493759389689,
+          0.0423349375938969,
+          6.938893903907228e-18
+        ],
+        [
+          "/alpha_sweeps/Low/best_lasso/cv_r2_std",
+          0.07028403824410089,
+          0.07028403824410091,
+          2.7755575615628914e-17
+        ],
+        [
+          "/alpha_sweeps/Low/best_ridge/cv_r2_std",
+          0.07042936109670003,
+          0.07042936109670002,
+          1.3877787807814457e-17
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/MAE/max",
+          2192.9540415501806,
+          2192.9540415501815,
+          4.147349577513326e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/MAE/sd",
+          28.096954227299598,
+          28.096954179678608,
+          1.6948808555153912e-09
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/MAE/min",
+          2121.4674999695153,
+          2121.467499969516,
+          4.287101743420521e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/MAE/mean",
+          2154.032773300384,
+          2154.032773360609,
+          2.7959147561958324e-11
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/R2/sd",
+          0.0044355662820194635,
+          0.00443556628095097,
+          1.0684933840487965e-12
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/R2/mean",
+          0.8912166474749161,
+          0.8912166474733721,
+          1.5439871603462052e-12
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/RMSE/sd",
+          95.3710644739857,
+          95.37106445061555,
+          2.450444336757548e-10
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/RMSE/min",
+          4604.295229117263,
+          4604.295229117264,
+          1.9753179509892045e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/RMSE/mean",
+          4706.181391265009,
+          4706.181391298846,
+          7.190065058322433e-12
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Flat regression/MAE/sd",
+          9.760301488559167,
+          9.760301488559348,
+          1.856381156168291e-14
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Flat regression/MAE/min",
+          6163.078068179866,
+          6163.078068179865,
+          1.4757150432162676e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Flat regression/R2/sd",
+          0.0011918372102140827,
+          0.0011918372102140955,
+          1.2793585635328952e-17
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Flat regression/R2/median",
+          0.6980497891774372,
+          0.6980497891774371,
+          1.1102230246251565e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Flat regression/RMSE/sd",
+          15.465717060279031,
+          15.46571706027911,
+          5.053739223921951e-15
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Flat regression/RMSE/mean",
+          7844.447988509093,
+          7844.447988509094,
+          1.1594119855281056e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (raw tree prob.)/MAE/sd",
+          36.45621137471452,
+          36.45621137471458,
+          1.5592245249113777e-15
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (raw tree prob.)/MAE/min",
+          1993.9587197143826,
+          1993.9587197143828,
+          1.1403128519922487e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (raw tree prob.)/MAE/mean",
+          2045.5378252321182,
+          2045.5378252321177,
+          2.223118757703058e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (raw tree prob.)/R2/sd",
+          0.0046175555335619895,
+          0.004617555533561997,
+          7.806255641895632e-18
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, weighted (raw tree prob.)/RMSE/sd",
+          98.66873959822047,
+          98.66873959822038,
+          8.641554421229255e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, hard routing/MAE/max",
+          1847.566955611438,
+          1847.5669556114385,
+          2.461330830286305e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, hard routing/MAE/sd",
+          37.40927685966236,
+          37.40927685966243,
+          1.7094381818260623e-15
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, hard routing/R2/sd",
+          0.0050691880629381,
+          0.005069188062938089,
+          1.0408340855860843e-17
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, hard routing/RMSE/sd",
+          108.28496120312728,
+          108.28496120312718,
+          9.186500313724188e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Two-stage, hard routing/RMSE/min",
+          4624.751719550033,
+          4624.751719550034,
+          1.966580601350461e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/MAE/max",
+          848.0982955206857,
+          848.0982955206855,
+          2.6809825776579014e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/MAE/sd",
+          4.058899445173809,
+          4.058899445173618,
+          4.7046831983626474e-14
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/MAE/median",
+          839.7859529646532,
+          839.7859529646535,
+          2.7075193939663605e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/MAE/min",
+          834.814592711446,
+          834.8145927114465,
+          5.447285599182712e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/sd",
+          7.08403291181272,
+          7.084032911812589,
+          1.8555871740294037e-14
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/min",
+          1184.3372818622295,
+          1184.33728186223,
+          3.8396777493268474e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/mean",
+          1193.7937012505513,
+          1193.7937012505515,
+          1.904631220662734e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/CI95[0]",
+          207.31752648380748,
+          207.3175264838075,
+          1.3709265160764825e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/CI95[1]",
+          296.9561530998621,
+          296.95615309986215,
+          1.9142024257598862e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/MAE_diff_vs_hard",
+          251.69229527162184,
+          251.69229527162193,
+          3.387673357231512e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/CI95[0]",
+          299.8377895863772,
+          299.837789665285,
+          2.6316835272195193e-10
+        ],
+        [
+          "/repeated_cv/final/B_restricted/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/CI95[1]",
+          420.4408421398507,
+          420.4408421962942,
+          1.342484358128735e-10
+        ],
+        [
+          "/repeated_cv/final/B_restricted/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/MAE_diff_vs_hard",
+          360.18724333988854,
+          360.1872434001128,
+          1.672025846405204e-10
+        ],
+        [
+          "/repeated_cv/final/B_restricted/calibration/platt_calibrated/brier",
+          0.13106055607741163,
+          0.13106055607641914,
+          9.924838728636587e-13
+        ],
+        [
+          "/repeated_cv/final/B_restricted/calibration/platt_calibrated/reliability[2]/mean_conf",
+          0.7534477522638717,
+          0.7534477523500829,
+          8.621114933049512e-11
+        ],
+        [
+          "/repeated_cv/final/B_restricted/calibration/platt_calibrated/reliability[3]/mean_conf",
+          0.875272854783354,
+          0.8752728547741165,
+          9.237499654091152e-12
+        ],
+        [
+          "/repeated_cv/final/B_restricted/calibration/platt_calibrated/reliability[4]/mean_conf",
+          0.9343823201139885,
+          0.9343823201081412,
+          5.8473226260957745e-12
+        ],
+        [
+          "/repeated_cv/final/B_restricted/calibration/platt_calibrated/ece_top_label",
+          0.007941864699822526,
+          0.007941864695675108,
+          4.147418519728774e-12
+        ],
+        [
+          "/repeated_cv/final/B_restricted/calibration/platt_calibrated/log_loss",
+          0.29079985308739736,
+          0.29079985308659995,
+          7.974176874370187e-13
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/rep_improvement_pct/sd",
+          0.4378688161435596,
+          0.43786881515193943,
+          9.916201748616515e-10
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/rep_improvement_pct/min",
+          64.52785220573568,
+          64.52785220573567,
+          2.2022823059247653e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/rep_improvement_pct/mean",
+          65.15101281886443,
+          65.15101281789231,
+          1.492105642632997e-11
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/improvement_pct_point",
+          65.15085986116486,
+          65.15085986019051,
+          1.4955336656637172e-11
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/MAE_mean",
+          2154.0327733003846,
+          2154.0327733606086,
+          2.7958725333144976e-11
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/improvement_pct_CI95[0]",
+          61.960880009016215,
+          61.96088000846437,
+          8.90631339722387e-12
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/improvement_pct_CI95[1]",
+          68.229467283769,
+          68.22946728288083,
+          1.3017311202966025e-11
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/flat_MAE_mean",
+          6181.021295558383,
+          6181.021295558384,
+          1.4714311086850348e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/MAE_CI95[0]",
+          1934.4499972818044,
+          1934.4499973282718,
+          2.402101301192865e-11
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/MAE_CI95[1]",
+          2397.7904324513497,
+          2397.7904324970827,
+          1.9072989434358264e-11
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, weighted (raw tree prob.)/rep_improvement_pct/sd",
+          0.5748904656070356,
+          0.5748904656070384,
+          2.7755575615628914e-15
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, weighted (raw tree prob.)/flat_MAE_mean",
+          6181.021295558383,
+          6181.021295558384,
+          1.4714311086850348e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, hard routing/rep_improvement_pct/sd",
+          0.5922383367512495,
+          0.5922383367512517,
+          2.220446049250313e-15
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, hard routing/rep_improvement_pct/min",
+          70.17028887782979,
+          70.17028887782978,
+          2.025195412825485e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, hard routing/improvement_pct_point",
+          70.97816939654399,
+          70.978169396544,
+          2.0021444390609976e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, hard routing/MAE_mean",
+          1793.845529960496,
+          1793.8455299604955,
+          2.5350418600228e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, hard routing/improvement_pct_CI95[0]",
+          67.40749582149729,
+          67.4074958214973,
+          2.108200956290375e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Two-stage, hard routing/flat_MAE_mean",
+          6181.021295558383,
+          6181.021295558384,
+          1.4714311086850348e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Oracle tier (BENCHMARK ONLY)/rep_improvement_pct/max",
+          86.5040366743447,
+          86.50403667434469,
+          1.6427967134875507e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Oracle tier (BENCHMARK ONLY)/rep_improvement_pct/sd",
+          0.07667662202983029,
+          0.07667662202982799,
+          2.3037127760972e-15
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Oracle tier (BENCHMARK ONLY)/flat_MAE_mean",
+          6181.021295558383,
+          6181.021295558384,
+          1.4714311086850348e-16
+        ],
+        [
+          "/repeated_cv/final/B_restricted/vs_flat/Oracle tier (BENCHMARK ONLY)/MAE_CI95[0]",
+          795.1441604459637,
+          795.1441604459636,
+          1.4297638513480843e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, weighted (calibrated prob.)/MAE/sd",
+          28.29750119987612,
+          28.297501199876184,
+          2.259876084701393e-15
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, weighted (calibrated prob.)/MAE/median",
+          2141.9560469693515,
+          2141.956046969351,
+          2.1230470696627274e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, weighted (calibrated prob.)/MAE/mean",
+          2155.222402505397,
+          2155.2224025053974,
+          2.1099787676567888e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Flat regression/MAE/sd",
+          16.393421456286664,
+          16.39342145628696,
+          1.7987412580511724e-14
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Flat regression/MAE/median",
+          6194.6973149604855,
+          6194.697314960485,
+          1.4681826335185993e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Flat regression/MAE/mean",
+          6197.986277099658,
+          6197.986277099657,
+          1.4674035422332776e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Flat regression/R2/sd",
+          0.0017256364465333132,
+          0.0017256364465333424,
+          2.927345865710862e-17
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Flat regression/RMSE/sd",
+          22.314382024894808,
+          22.314382024895046,
+          1.0667192854100815e-14
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, weighted (raw tree prob.)/MAE/max",
+          2095.5509535647843,
+          2095.5509535647852,
+          4.340122105958666e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, weighted (raw tree prob.)/MAE/sd",
+          36.65804579216959,
+          36.65804579216971,
+          3.2951092309732206e-15
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, weighted (raw tree prob.)/MAE/mean",
+          2047.6077252748014,
+          2047.6077252748019,
+          2.220871435838299e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, weighted (raw tree prob.)/R2/sd",
+          0.004628072349543823,
+          0.004628072349543827,
+          3.469446951953614e-18
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, weighted (raw tree prob.)/RMSE/sd",
+          98.61434932829746,
+          98.61434932829762,
+          1.58515878198231e-15
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, weighted (raw tree prob.)/RMSE/min",
+          4630.1466734973765,
+          4630.146673497376,
+          1.9642891811156002e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, hard routing/MAE/max",
+          1844.318056665257,
+          1844.3180566652566,
+          2.4656666416241706e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, hard routing/MAE/sd",
+          39.085433609854206,
+          39.08543360985409,
+          2.9086753611696746e-15
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, hard routing/MAE/min",
+          1742.2103974522345,
+          1742.2103974522347,
+          1.305087352111649e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, hard routing/RMSE/max",
+          4912.0511841748,
+          4912.051184174799,
+          1.8515578679290956e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, hard routing/RMSE/sd",
+          109.79171893778526,
+          109.79171893778495,
+          2.8475627010777055e-15
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, hard routing/RMSE/min",
+          4628.443762054511,
+          4628.443762054512,
+          1.9650118885083188e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Two-stage, hard routing/RMSE/mean",
+          4743.022910594539,
+          4743.022910594538,
+          1.917542290890859e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/MAE/max",
+          847.6130006753494,
+          847.6130006753492,
+          2.6825175553238137e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/MAE/sd",
+          5.765811481693529,
+          5.76581148169347,
+          1.0166786737014599e-14
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/MAE/median",
+          835.7392609777111,
+          835.7392609777112,
+          1.360314670255129e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/max",
+          1212.4958372706978,
+          1212.4958372706976,
+          1.8752532458589328e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/sd",
+          10.845330349404374,
+          10.845330349404305,
+          6.387810652574037e-15
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/median",
+          1183.5672770118044,
+          1183.567277011804,
+          3.8421757657459186e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/min",
+          1175.6175091614814,
+          1175.6175091614816,
+          1.934078675005514e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/CI95[0]",
+          213.8427954254817,
+          213.84279542548185,
+          6.645468081787255e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/CI95[1]",
+          306.33631149686977,
+          306.33631149686994,
+          5.566766007893471e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/MAE_diff_vs_hard",
+          259.40465292788974,
+          259.4046529278899,
+          6.573908935620699e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/CI95[0]",
+          307.5081749388013,
+          307.5081749388014,
+          3.697034647753394e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/CI95[1]",
+          427.1334998764217,
+          427.1334998764219,
+          5.323246139884037e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/MAE_diff_vs_hard",
+          367.01933015848505,
+          367.0193301584852,
+          4.646356269812444e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, weighted (calibrated prob.)/rep_improvement_pct/sd",
+          0.4482336336841368,
+          0.44823363368413455,
+          2.275957200481571e-15
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, weighted (calibrated prob.)/rep_improvement_pct/mean",
+          65.2270415738774,
+          65.22704157387739,
+          2.1786753426654368e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, weighted (calibrated prob.)/improvement_pct_CI95[1]",
+          68.31863853735977,
+          68.31863853735976,
+          2.0800845888389381e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, weighted (calibrated prob.)/MAE_CI95[0]",
+          1936.4511062375354,
+          1936.451106237535,
+          2.3483544171173224e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/rep_improvement_pct/sd",
+          0.5877797044163502,
+          0.5877797044163513,
+          1.1102230246251565e-15
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/rep_improvement_pct/median",
+          66.89559219825576,
+          66.89559219825574,
+          2.1243334946622296e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/rep_improvement_pct/min",
+          66.13727670087435,
+          66.13727670087434,
+          2.1486906362163734e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/improvement_pct_point",
+          66.96333883732028,
+          66.96333883732026,
+          2.1221843118852899e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/MAE_mean",
+          2047.6077252748014,
+          2047.6077252748019,
+          2.220871435838299e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/improvement_pct_CI95[0]",
+          63.65286885200322,
+          63.65286885200321,
+          2.2325552597233444e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/MAE_CI95[0]",
+          1825.9798739870153,
+          1825.9798739870157,
+          2.4904291518478033e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, hard routing/rep_improvement_pct/max",
+          71.89633484787457,
+          71.89633484787456,
+          1.976575682928865e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, hard routing/rep_improvement_pct/sd",
+          0.6067115183612356,
+          0.6067115183612338,
+          1.7763568394002505e-15
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, hard routing/rep_improvement_pct/mean",
+          71.14900179969277,
+          71.14900179969275,
+          1.997337187556069e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, hard routing/improvement_pct_CI95[1]",
+          74.44735115234896,
+          74.44735115234894,
+          1.9088462511071657e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Two-stage, hard routing/MAE_CI95[1]",
+          2045.789910206429,
+          2045.7899102064282,
+          4.445689644061037e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/rep_improvement_pct/max",
+          86.61292951026675,
+          86.61292951026674,
+          1.6407313314021441e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/rep_improvement_pct/sd",
+          0.10254217009694594,
+          0.10254217009694072,
+          5.218048215738236e-15
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/rep_improvement_pct/min",
+          86.28351162079932,
+          86.28351162079933,
+          1.6469954048296252e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/rep_improvement_pct/mean",
+          86.50223912029702,
+          86.502239120297,
+          1.64283085151579e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/MAE_mean",
+          836.5829452284572,
+          836.5829452284571,
+          1.3589428086006462e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/improvement_pct_CI95[0]",
+          85.63736111798544,
+          85.63736111798545,
+          1.659422304667146e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/MAE_CI95[0]",
+          791.3289042754927,
+          791.3289042754926,
+          1.436657211778494e-16
+        ],
+        [
+          "/repeated_cv/final/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/MAE_CI95[1]",
+          886.7833562035969,
+          886.7833562035967,
+          2.5640273224865224e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/MAE/max",
+          2362.2958314224115,
+          2362.2958314224124,
+          3.8500457464943895e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/MAE/sd",
+          31.226827149924393,
+          31.22682714992462,
+          7.281356967570834e-15
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/MAE/median",
+          2302.9381458246953,
+          2302.9381458246944,
+          3.949279764295332e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/MAE/min",
+          2255.0061924362803,
+          2255.0061924362813,
+          4.0332248524352014e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/MAE/mean",
+          2306.537773234631,
+          2306.5377732346305,
+          1.9715582209986433e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, weighted (calibrated prob.)/RMSE/sd",
+          80.24506349657679,
+          80.24506349657666,
+          1.5938387592188032e-15
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Flat regression/MAE/sd",
+          9.760301488559167,
+          9.760301488559348,
+          1.856381156168291e-14
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Flat regression/MAE/min",
+          6163.078068179866,
+          6163.078068179865,
+          1.4757150432162676e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Flat regression/R2/sd",
+          0.0011918372102140827,
+          0.0011918372102140955,
+          1.2793585635328952e-17
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Flat regression/R2/median",
+          0.6980497891774372,
+          0.6980497891774371,
+          1.1102230246251565e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Flat regression/RMSE/sd",
+          15.465717060279031,
+          15.46571706027911,
+          5.053739223921951e-15
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Flat regression/RMSE/mean",
+          7844.447988509093,
+          7844.447988509094,
+          1.1594119855281056e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, weighted (raw tree prob.)/MAE/max",
+          2132.5923131960576,
+          2132.592313196057,
+          2.1323688924159478e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, weighted (raw tree prob.)/MAE/sd",
+          29.581195067488228,
+          29.581195067488288,
+          2.041706983163369e-15
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, weighted (raw tree prob.)/MAE/median",
+          2082.4065293759645,
+          2082.406529375964,
+          2.183758764061974e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, weighted (raw tree prob.)/MAE/min",
+          2038.584204037571,
+          2038.5842040375705,
+          2.2307018272083265e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, weighted (raw tree prob.)/R2/sd",
+          0.003920592708736916,
+          0.003920592708736922,
+          6.071532165918825e-18
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, weighted (raw tree prob.)/RMSE/sd",
+          80.47035539132544,
+          80.4703553913255,
+          7.063895590417093e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, hard routing/MAE/sd",
+          37.685614094383226,
+          37.68561409438338,
+          4.147986058439216e-15
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, hard routing/MAE/median",
+          1862.5514458919695,
+          1862.5514458919697,
+          1.2207645375096931e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, hard routing/MAE/min",
+          1825.0425443552585,
+          1825.042544355258,
+          2.491708219586272e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, hard routing/MAE/mean",
+          1869.5745305569853,
+          1869.5745305569849,
+          2.43235743456018e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, hard routing/RMSE/max",
+          5189.8529937053845,
+          5189.852993705384,
+          1.7524479072452088e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, hard routing/RMSE/sd",
+          115.19731741184947,
+          115.19731741184927,
+          1.7270538106503111e-15
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Two-stage, hard routing/RMSE/median",
+          4884.766356152808,
+          4884.766356152807,
+          1.861900110385703e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/MAE/max",
+          848.0982955206857,
+          848.0982955206855,
+          2.6809825776579014e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/MAE/sd",
+          4.058899445173809,
+          4.058899445173618,
+          4.7046831983626474e-14
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/MAE/median",
+          839.7859529646532,
+          839.7859529646535,
+          2.7075193939663605e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/MAE/min",
+          834.814592711446,
+          834.8145927114465,
+          5.447285599182712e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/sd",
+          7.08403291181272,
+          7.084032911812589,
+          1.8555871740294037e-14
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/min",
+          1184.3372818622295,
+          1184.33728186223,
+          3.8396777493268474e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/mean",
+          1193.7937012505513,
+          1193.7937012505515,
+          1.904631220662734e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/CI95[0]",
+          164.95540660148066,
+          164.95540660148063,
+          1.7229935056974902e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/CI95[1]",
+          271.86208100008224,
+          271.8620810000821,
+          4.1817835463998244e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/MAE_diff_vs_hard",
+          217.3286606519413,
+          217.32866065194128,
+          1.3077754836911397e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/CI95[0]",
+          365.16668081684406,
+          365.1666808168441,
+          1.556643085115393e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/rep_improvement_pct/max",
+          63.5170282657864,
+          63.51702826578638,
+          3.3559948654406857e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/rep_improvement_pct/sd",
+          0.5022120803274015,
+          0.5022120803274003,
+          1.2212453270876722e-15
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/rep_improvement_pct/median",
+          62.67000644289735,
+          62.67000644289736,
+          1.1337843668605987e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/improvement_pct_point",
+          62.68354915890543,
+          62.683549158905436,
+          1.1335394139199816e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/flat_MAE_mean",
+          6181.021295558383,
+          6181.021295558384,
+          1.4714311086850348e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, weighted (calibrated prob.)/MAE_CI95[1]",
+          2552.02704324916,
+          2552.0270432491598,
+          1.7819064734811516e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, weighted (raw tree prob.)/rep_improvement_pct/max",
+          67.0433915576497,
+          67.04339155764971,
+          2.119650331678445e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, weighted (raw tree prob.)/rep_improvement_pct/sd",
+          0.4753801721875324,
+          0.47538017218753564,
+          3.219646771412954e-15
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, weighted (raw tree prob.)/improvement_pct_CI95[0]",
+          62.846423343304636,
+          62.84642334330463,
+          1.1306017080378497e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, weighted (raw tree prob.)/flat_MAE_mean",
+          6181.021295558383,
+          6181.021295558384,
+          1.4714311086850348e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, weighted (raw tree prob.)/MAE_CI95[0]",
+          1857.9021832540009,
+          1857.9021832540004,
+          2.447638820737065e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, hard routing/rep_improvement_pct/sd",
+          0.6051327241772838,
+          0.6051327241772851,
+          1.3322676295501878e-15
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Two-stage, hard routing/flat_MAE_mean",
+          6181.021295558383,
+          6181.021295558384,
+          1.4714311086850348e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Oracle tier (BENCHMARK ONLY)/rep_improvement_pct/max",
+          86.5040366743447,
+          86.50403667434469,
+          1.6427967134875507e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Oracle tier (BENCHMARK ONLY)/rep_improvement_pct/sd",
+          0.07667662202983029,
+          0.07667662202982799,
+          2.3037127760972e-15
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Oracle tier (BENCHMARK ONLY)/flat_MAE_mean",
+          6181.021295558383,
+          6181.021295558384,
+          1.4714311086850348e-16
+        ],
+        [
+          "/repeated_cv/original/B_restricted/vs_flat/Oracle tier (BENCHMARK ONLY)/MAE_CI95[0]",
+          795.1441604459637,
+          795.1441604459636,
+          1.4297638513480843e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (calibrated prob.)/MAE/max",
+          2355.839765194237,
+          2355.8397651942378,
+          3.860596612766409e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (calibrated prob.)/MAE/sd",
+          36.76431759777286,
+          36.764317597773086,
+          6.184629290032194e-15
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (calibrated prob.)/MAE/mean",
+          2309.7861138732765,
+          2309.786113873277,
+          1.9687855431942963e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (calibrated prob.)/R2/sd",
+          0.004618704595401867,
+          0.004618704595401859,
+          7.806255641895632e-18
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (calibrated prob.)/R2/median",
+          0.8816583600877995,
+          0.8816583600877994,
+          1.1102230246251565e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (calibrated prob.)/RMSE/max",
+          5089.617763371019,
+          5089.6177633710195,
+          1.786960718972618e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (calibrated prob.)/RMSE/sd",
+          95.00062932540038,
+          95.00062932540044,
+          5.983478137403217e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (calibrated prob.)/RMSE/median",
+          4909.351882825106,
+          4909.351882825107,
+          1.8525759071267791e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Flat regression/MAE/sd",
+          16.393421456286664,
+          16.39342145628696,
+          1.7987412580511724e-14
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Flat regression/MAE/median",
+          6194.6973149604855,
+          6194.697314960485,
+          1.4681826335185993e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Flat regression/MAE/mean",
+          6197.986277099658,
+          6197.986277099657,
+          1.4674035422332776e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Flat regression/R2/sd",
+          0.0017256364465333132,
+          0.0017256364465333424,
+          2.927345865710862e-17
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Flat regression/RMSE/sd",
+          22.314382024894808,
+          22.314382024895046,
+          1.0667192854100815e-14
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (raw tree prob.)/MAE/sd",
+          43.628380317043685,
+          43.62838031704383,
+          3.2572501229550455e-15
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (raw tree prob.)/MAE/median",
+          2076.0702072784698,
+          2076.0702072784693,
+          2.1904237597176185e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (raw tree prob.)/MAE/min",
+          2024.4793462007567,
+          2024.4793462007563,
+          2.2462434686719165e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (raw tree prob.)/MAE/mean",
+          2085.770231877815,
+          2085.7702318778147,
+          2.18023703635398e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (raw tree prob.)/RMSE/sd",
+          103.87111036083084,
+          103.87111036083095,
+          1.0944991088155984e-15
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, weighted (raw tree prob.)/RMSE/median",
+          4938.6598671388265,
+          4938.659867138826,
+          1.8415819802140713e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, hard routing/MAE/sd",
+          45.14179212328889,
+          45.141792123288695,
+          4.249865360490472e-15
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, hard routing/MAE/min",
+          1813.166961749109,
+          1813.1669617491095,
+          2.5080280000678074e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, hard routing/MAE/mean",
+          1870.805475434429,
+          1870.8054754344291,
+          1.2153785010193672e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, hard routing/R2/sd",
+          0.006277962245145565,
+          0.006277962245145557,
+          7.806255641895632e-18
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Two-stage, hard routing/RMSE/sd",
+          129.17533376569497,
+          129.17533376569472,
+          1.9802184938620807e-15
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/MAE/max",
+          847.6130006753494,
+          847.6130006753492,
+          2.6825175553238137e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/MAE/sd",
+          5.765811481693529,
+          5.76581148169347,
+          1.0166786737014599e-14
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/MAE/median",
+          835.7392609777111,
+          835.7392609777112,
+          1.360314670255129e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/max",
+          1212.4958372706978,
+          1212.4958372706976,
+          1.8752532458589328e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/sd",
+          10.845330349404374,
+          10.845330349404305,
+          6.387810652574037e-15
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/median",
+          1183.5672770118044,
+          1183.567277011804,
+          3.8421757657459186e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/by_method/Oracle tier (BENCHMARK ONLY)/RMSE/min",
+          1175.6175091614814,
+          1175.6175091614816,
+          1.934078675005514e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/CI95[0]",
+          164.1427655507086,
+          164.14276555070865,
+          3.4630474678609815e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/CI95[1]",
+          269.2376398017836,
+          269.23763980178376,
+          6.333819324369755e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/MAE_diff_vs_hard",
+          214.96475644338577,
+          214.96475644338588,
+          5.288626824349097e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/CI95[0]",
+          368.660779856676,
+          368.66077985667636,
+          9.251337050212989e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/CI95[1]",
+          511.73723010336573,
+          511.7372301033658,
+          1.1107931085906378e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/MAE_diff_vs_hard",
+          438.98063843884756,
+          438.9806384388478,
+          5.179583232915327e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/calibration/platt_calibrated/reliability[0]/mean_conf",
+          0.3869486662345928,
+          0.38694866623459284,
+          5.551115123125783e-17
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (calibrated prob.)/rep_improvement_pct/max",
+          63.58546086421095,
+          63.585460864210944,
+          1.1174610140476766e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (calibrated prob.)/rep_improvement_pct/sd",
+          0.5766008961872857,
+          0.576600896187289,
+          3.3306690738754696e-15
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (calibrated prob.)/rep_improvement_pct/median",
+          62.7126712661462,
+          62.712671266146195,
+          1.1330130281719767e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (calibrated prob.)/rep_improvement_pct/min",
+          62.05611473679971,
+          62.05611473679969,
+          2.29000071555799e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (calibrated prob.)/improvement_pct_point",
+          62.73328125285656,
+          62.73328125285653,
+          4.530563181582316e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (calibrated prob.)/MAE_mean",
+          2309.7861138732765,
+          2309.786113873277,
+          1.9687855431942963e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (calibrated prob.)/improvement_pct_CI95[1]",
+          65.88064155868304,
+          65.88064155868305,
+          2.157060766104367e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (calibrated prob.)/MAE_CI95[1]",
+          2556.708178708725,
+          2556.7081787087254,
+          1.7786439401783272e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/rep_improvement_pct/max",
+          67.34304321899229,
+          67.34304321899228,
+          2.110218670841744e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/rep_improvement_pct/sd",
+          0.6886386114281331,
+          0.6886386114281315,
+          1.5543122344752192e-15
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/rep_improvement_pct/min",
+          65.34153042070653,
+          65.34153042070652,
+          2.174857953847164e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/improvement_pct_CI95[0]",
+          62.9397245572955,
+          62.939724557295484,
+          2.25785143089807e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/MAE_CI95[0]",
+          1854.0179960180358,
+          1854.017996018036,
+          1.2263833249276626e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, weighted (raw tree prob.)/MAE_CI95[1]",
+          2336.9896008795117,
+          2336.989600879512,
+          1.9458680976386147e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, hard routing/rep_improvement_pct/sd",
+          0.7152973273046849,
+          0.715297327304686,
+          1.1102230246251565e-15
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, hard routing/rep_improvement_pct/min",
+          68.66233233365689,
+          68.66233233365688,
+          2.0696725893530605e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, hard routing/MAE_CI95[0]",
+          1640.6639986460623,
+          1640.663998646062,
+          1.3858637455985465e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Two-stage, hard routing/MAE_CI95[1]",
+          2128.9677919162896,
+          2128.967791916289,
+          2.1359992039952132e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/rep_improvement_pct/max",
+          86.61292951026675,
+          86.61292951026674,
+          1.6407313314021441e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/rep_improvement_pct/sd",
+          0.10254217009694594,
+          0.10254217009694072,
+          5.218048215738236e-15
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/rep_improvement_pct/min",
+          86.28351162079932,
+          86.28351162079933,
+          1.6469954048296252e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/rep_improvement_pct/mean",
+          86.50223912029702,
+          86.502239120297,
+          1.64283085151579e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/MAE_mean",
+          836.5829452284572,
+          836.5829452284571,
+          1.3589428086006462e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/improvement_pct_CI95[0]",
+          85.63736111798544,
+          85.63736111798545,
+          1.659422304667146e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/MAE_CI95[0]",
+          791.3289042754927,
+          791.3289042754926,
+          1.436657211778494e-16
+        ],
+        [
+          "/repeated_cv/original/A_analytical/vs_flat/Oracle tier (BENCHMARK ONLY)/MAE_CI95[1]",
+          886.7833562035969,
+          886.7833562035967,
+          2.5640273224865224e-16
+        ],
+        [
+          "/cv_registry/notebook_flat_regression_train_cv_r2/std",
+          0.012492548807060593,
+          0.012492548807060567,
+          2.6020852139652106e-17
+        ],
+        [
+          "/cv_registry/flat_regression_train_cv_r2/std",
+          0.03107595754255788,
+          0.031075957542557816,
+          6.245004513516506e-17
+        ],
+        [
+          "/health_weights/smoker",
+          0.4597213432830546,
+          0.45972134328305464,
+          5.551115123125783e-17
+        ],
+        [
+          "/health_weights/age",
+          0.28711627374215515,
+          0.2871162737421551,
+          5.551115123125783e-17
+        ],
+        [
+          "/health_weights/exercise_freq",
+          0.008963064450404488,
+          0.00896306445040448,
+          6.938893903907228e-18
+        ],
+        [
+          "/health_weights/bmi",
+          0.24419931852438576,
+          0.24419931852438584,
+          8.326672684688674e-17
+        ],
+        [
+          "/test_error_by_sex/male/MAE_pct_of_actual",
+          4.517737022141091,
+          4.517737022141093,
+          3.931961578760469e-16
+        ],
+        [
+          "/test_error_by_sex/male/MAE",
+          813.6161265356051,
+          813.6161265356054,
+          4.1919094526443455e-16
+        ],
+        [
+          "/test_error_by_sex/female/MAE_pct_of_actual",
+          9.838201072234286,
+          9.83820107223429,
+          3.61114156207591e-16
+        ],
+        [
+          "/test_error_by_sex/female/MAE",
+          2255.9187313479174,
+          2255.918731347918,
+          2.0157966888051477e-16
+        ],
+        [
+          "/confidence_calibration/candidates_on_selection_reps[1]/referred_mae",
+          2478.610831772709,
+          2478.6108317727094,
+          1.8346863697082597e-16
+        ],
+        [
+          "/confidence_calibration/candidates_on_selection_reps[2]/autoquote_mae",
+          1726.1038634028234,
+          1726.1038634028237,
+          1.3172653179455259e-16
+        ],
+        [
+          "/confidence_calibration/candidates_on_selection_reps[2]/referred_mae",
+          2153.1454120764192,
+          2153.145412076419,
+          2.1120141182100723e-16
+        ],
+        [
+          "/per_tier/Medium/ridge_test_R2",
+          0.71098552791206,
+          0.7109855279120603,
+          2.220446049250313e-16
+        ],
+        [
+          "/per_tier/Medium/cv_R2_train_only",
+          0.7790234261370045,
+          0.7790234261370046,
+          1.1102230246251565e-16
+        ],
+        [
+          "/per_tier/Medium/cv_R2_std",
+          0.04483471755481504,
+          0.04483471755481502,
+          1.3877787807814457e-17
+        ],
+        [
+          "/per_tier/High/ridge_test_R2",
+          0.8052837554683784,
+          0.8052837554683785,
+          1.1102230246251565e-16
+        ],
+        [
+          "/per_tier/High/train_R2",
+          0.8099880608581232,
+          0.8099880608581231,
+          1.1102230246251565e-16
+        ],
+        [
+          "/per_tier/High/MAE",
+          1444.111048407831,
+          1444.1110484078322,
+          7.872444286535904e-16
+        ],
+        [
+          "/per_tier/High/RMSE",
+          1947.2618502736407,
+          1947.2618502736416,
+          4.670633801227712e-16
+        ],
+        [
+          "/per_tier/High/multiple_R2",
+          0.8048275660641981,
+          0.8048275660641979,
+          2.220446049250313e-16
+        ],
+        [
+          "/per_tier/High/R2",
+          0.8048275660641981,
+          0.8048275660641979,
+          2.220446049250313e-16
+        ],
+        [
+          "/per_tier/High/cv_R2_std",
+          0.046292906897327846,
+          0.04629290689732781,
+          3.469446951953614e-17
+        ],
+        [
+          "/per_tier/High/lasso_test_R2",
+          0.7969794383136171,
+          0.7969794383136172,
+          1.1102230246251565e-16
+        ],
+        [
+          "/per_tier/Low/ridge_test_R2",
+          0.7665446043778491,
+          0.7665446043778492,
+          1.1102230246251565e-16
+        ],
+        [
+          "/per_tier/Low/train_R2",
+          0.7991204105281684,
+          0.7991204105281685,
+          1.1102230246251565e-16
+        ],
+        [
+          "/per_tier/Low/MAE",
+          397.55987369805393,
+          397.5598736980538,
+          2.859615500531148e-16
+        ],
+        [
+          "/per_tier/Low/RMSE",
+          505.94753296341327,
+          505.9475329634132,
+          1.1235042204449003e-16
+        ],
+        [
+          "/per_tier/Low/multiple_R2",
+          0.7664230460345788,
+          0.7664230460345789,
+          1.1102230246251565e-16
+        ],
+        [
+          "/per_tier/Low/cv_R2_train_only",
+          0.7684716770551813,
+          0.7684716770551812,
+          1.1102230246251565e-16
+        ],
+        [
+          "/per_tier/Low/R2",
+          0.7664230460345788,
+          0.7664230460345789,
+          1.1102230246251565e-16
+        ],
+        [
+          "/per_tier/Low/cv_R2_std",
+          0.07072795007456663,
+          0.07072795007456674,
+          1.1102230246251565e-16
+        ],
+        [
+          "/oof_discrepancy/single_split_MAE_original",
+          1534.7674289417614,
+          1534.7674289417616,
+          1.4814861923412633e-16
+        ],
+        [
+          "/oof_discrepancy/fold_MAE_original/max",
+          2541.4264082484997,
+          2541.4264082484983,
+          5.368017142780855e-16
+        ],
+        [
+          "/oof_discrepancy/fold_MAE_original/sd",
+          273.35758342325437,
+          273.35758342325425,
+          4.158905573348903e-16
+        ],
+        [
+          "/regression_comparison[0]/test_MAE",
+          6166.747028311802,
+          6166.747028311804,
+          2.9496741072640044e-16
+        ],
+        [
+          "/regression_comparison[0]/cv_R2_std",
+          0.03107595754255788,
+          0.031075957542557816,
+          6.245004513516506e-17
+        ],
+        [
+          "/regression_comparison[1]/test_MAE",
+          6164.961811670515,
+          6164.961811670521,
+          8.851584774308438e-16
+        ],
+        [
+          "/regression_comparison[1]/cv_R2_train_only",
+          0.6867416522373032,
+          0.6867416522373033,
+          1.1102230246251565e-16
+        ],
+        [
+          "/regression_comparison[1]/test_RMSE",
+          7575.534653179535,
+          7575.534653179538,
+          3.601705002000895e-16
+        ],
+        [
+          "/regression_comparison[1]/cv_R2_std",
+          0.030851711660576348,
+          0.030851711660576448,
+          1.0061396160665481e-16
+        ],
+        [
+          "/regression_comparison[1]/test_R2",
+          0.7150095987579957,
+          0.7150095987579955,
+          2.220446049250313e-16
+        ],
+        [
+          "/regression_comparison[1]/train_minus_cv",
+          0.010896281883115644,
+          0.010896281883115533,
+          1.1102230246251565e-16
+        ],
+        [
+          "/regression_comparison[2]/cv_R2_std",
+          0.031238776232196185,
+          0.03123877623219621,
+          2.42861286636753e-17
+        ],
+        [
+          "/learning_curves/tier_High/val_mean[0]",
+          0.6929156368651996,
+          0.6929156368651995,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/tier_High/val_mean[1]",
+          0.748127254314344,
+          0.7481272543143442,
+          2.220446049250313e-16
+        ],
+        [
+          "/learning_curves/tier_High/val_mean[2]",
+          0.7611980748314924,
+          0.7611980748314922,
+          2.220446049250313e-16
+        ],
+        [
+          "/learning_curves/tier_High/val_mean[3]",
+          0.7670467135012948,
+          0.7670467135012947,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/tier_High/val_mean[5]",
+          0.7833930516118405,
+          0.7833930516118406,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/tier_High/train_mean[4]",
+          0.8213285290126523,
+          0.8213285290126524,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/tier_High/val_std[0]",
+          0.12755883972250545,
+          0.12755883972250529,
+          1.6653345369377348e-16
+        ],
+        [
+          "/learning_curves/tier_High/val_std[1]",
+          0.08306011355120407,
+          0.08306011355120389,
+          1.8041124150158794e-16
+        ],
+        [
+          "/learning_curves/tier_High/val_std[2]",
+          0.0635294968682248,
+          0.063529496868225,
+          1.942890293094024e-16
+        ],
+        [
+          "/learning_curves/tier_High/val_std[3]",
+          0.0540453459060956,
+          0.05404534590609565,
+          4.85722573273506e-17
+        ],
+        [
+          "/learning_curves/tier_High/val_std[4]",
+          0.045150346337106094,
+          0.04515034633710608,
+          1.3877787807814457e-17
+        ],
+        [
+          "/learning_curves/tier_High/val_std[5]",
+          0.04422924462006611,
+          0.04422924462006614,
+          2.7755575615628914e-17
+        ],
+        [
+          "/learning_curves/global_linear/train_std[0]",
+          0.04698539156630276,
+          0.04698539156630277,
+          6.938893903907228e-18
+        ],
+        [
+          "/learning_curves/global_linear/train_std[1]",
+          0.03409406455263629,
+          0.03409406455263628,
+          1.3877787807814457e-17
+        ],
+        [
+          "/learning_curves/global_linear/train_std[3]",
+          0.01195474610135462,
+          0.011954746101354633,
+          1.3877787807814457e-17
+        ],
+        [
+          "/learning_curves/global_linear/train_std[4]",
+          0.01026170037298836,
+          0.010261700372988382,
+          2.2551405187698492e-17
+        ],
+        [
+          "/learning_curves/global_linear/train_std[5]",
+          0.006791788464067341,
+          0.0067917884640673115,
+          2.949029909160572e-17
+        ],
+        [
+          "/learning_curves/global_linear/train_std[6]",
+          0.006186198047075049,
+          0.006186198047075008,
+          4.0766001685454967e-17
+        ],
+        [
+          "/learning_curves/global_linear/val_mean[1]",
+          0.6780390614680395,
+          0.6780390614680394,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/global_linear/val_mean[3]",
+          0.6838588173807955,
+          0.6838588173807953,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/global_linear/val_mean[5]",
+          0.6844044360167864,
+          0.6844044360167866,
+          2.220446049250313e-16
+        ],
+        [
+          "/learning_curves/global_linear/train_mean[0]",
+          0.6900706384633404,
+          0.6900706384633403,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/global_linear/train_mean[1]",
+          0.6988251294456537,
+          0.6988251294456538,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/global_linear/train_mean[3]",
+          0.6988689301623773,
+          0.6988689301623772,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/global_linear/val_std[0]",
+          0.022407249255455702,
+          0.022407249255455595,
+          1.0755285551056204e-16
+        ],
+        [
+          "/learning_curves/global_linear/val_std[1]",
+          0.02080653788904832,
+          0.020806537889048363,
+          4.163336342344337e-17
+        ],
+        [
+          "/learning_curves/global_linear/val_std[2]",
+          0.01930501612949393,
+          0.019305016129493945,
+          1.3877787807814457e-17
+        ],
+        [
+          "/learning_curves/global_linear/val_std[3]",
+          0.021406556752444555,
+          0.02140655675244444,
+          1.1449174941446927e-16
+        ],
+        [
+          "/learning_curves/global_linear/val_std[4]",
+          0.02065193802837377,
+          0.020651938028373795,
+          2.42861286636753e-17
+        ],
+        [
+          "/learning_curves/global_linear/val_std[5]",
+          0.022883805744789935,
+          0.022883805744789928,
+          6.938893903907228e-18
+        ],
+        [
+          "/learning_curves/global_linear/val_std[6]",
+          0.025206571793804367,
+          0.025206571793804387,
+          2.0816681711721685e-17
+        ],
+        [
+          "/learning_curves/global_linear/val_std[7]",
+          0.024329646957567758,
+          0.02432964695756767,
+          8.673617379884035e-17
+        ],
+        [
+          "/learning_curves/tier_Low/val_mean[0]",
+          0.6254543277916575,
+          0.6254543277916577,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/tier_Low/val_mean[1]",
+          0.7256268438250824,
+          0.7256268438250826,
+          2.220446049250313e-16
+        ],
+        [
+          "/learning_curves/tier_Low/val_mean[2]",
+          0.7340109339598958,
+          0.7340109339598957,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/tier_Low/val_mean[4]",
+          0.7404348291771986,
+          0.7404348291771983,
+          3.3306690738754696e-16
+        ],
+        [
+          "/learning_curves/tier_Low/val_mean[5]",
+          0.7720611723942661,
+          0.772061172394266,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/tier_Low/train_mean[0]",
+          0.8304258520237404,
+          0.8304258520237406,
+          2.220446049250313e-16
+        ],
+        [
+          "/learning_curves/tier_Low/train_mean[1]",
+          0.8378707764687754,
+          0.8378707764687755,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/tier_Low/val_std[0]",
+          0.14938477486124638,
+          0.14938477486124635,
+          2.7755575615628914e-17
+        ],
+        [
+          "/learning_curves/tier_Low/val_std[1]",
+          0.05626329106154662,
+          0.056263291061546566,
+          5.551115123125783e-17
+        ],
+        [
+          "/learning_curves/tier_Low/val_std[2]",
+          0.0855236748367554,
+          0.08552367483675569,
+          2.914335439641036e-16
+        ],
+        [
+          "/learning_curves/tier_Low/val_std[3]",
+          0.07872479191888314,
+          0.07872479191888312,
+          1.3877787807814457e-17
+        ],
+        [
+          "/learning_curves/tier_Low/val_std[4]",
+          0.07736949488138921,
+          0.07736949488138911,
+          9.71445146547012e-17
+        ],
+        [
+          "/learning_curves/tier_Low/val_std[5]",
+          0.07675668371580334,
+          0.0767566837158034,
+          5.551115123125783e-17
+        ],
+        [
+          "/learning_curves/tier_Medium/val_mean[1]",
+          0.7672414837211784,
+          0.7672414837211786,
+          2.220446049250313e-16
+        ],
+        [
+          "/learning_curves/tier_Medium/val_mean[3]",
+          0.7735526364136388,
+          0.7735526364136387,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/tier_Medium/val_mean[4]",
+          0.7716316257547307,
+          0.7716316257547308,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/tier_Medium/train_mean[0]",
+          0.8493869900954982,
+          0.849386990095498,
+          2.220446049250313e-16
+        ],
+        [
+          "/learning_curves/tier_Medium/train_mean[1]",
+          0.8240429718747361,
+          0.824042971874736,
+          1.1102230246251565e-16
+        ],
+        [
+          "/learning_curves/tier_Medium/val_std[0]",
+          0.03222025148733053,
+          0.032220251487330404,
+          1.249000902703301e-16
+        ],
+        [
+          "/learning_curves/tier_Medium/val_std[1]",
+          0.025637206782794453,
+          0.025637206782794596,
+          1.4224732503009818e-16
+        ],
+        [
+          "/learning_curves/tier_Medium/val_std[2]",
+          0.028269813516446123,
+          0.028269813516446134,
+          1.0408340855860843e-17
+        ],
+        [
+          "/learning_curves/tier_Medium/val_std[3]",
+          0.026848941620318083,
+          0.02684894162031815,
+          6.591949208711867e-17
+        ],
+        [
+          "/learning_curves/tier_Medium/val_std[4]",
+          0.02931534880798011,
+          0.029315348807980108,
+          3.469446951953614e-18
+        ],
+        [
+          "/learning_curves/tier_Medium/val_std[5]",
+          0.03054296807518085,
+          0.030542968075180726,
+          1.249000902703301e-16
+        ],
+        [
+          "/vif_after/children",
+          1.000107616515136,
+          1.0001076165151357,
+          2.220207118297362e-16
+        ],
+        [
+          "/vif_after/age",
+          1.0021662312488302,
+          1.0021662312488304,
+          2.2156464466811527e-16
+        ],
+        [
+          "/vif_after/bmi",
+          2.5142750661934055,
+          2.5142750661934063,
+          3.532542766073805e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_calibrated/abs_err_p90",
+          4302.429552693798,
+          4302.429552693804,
+          1.4797367009587376e-15
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_calibrated/MAE_correctly_classified",
+          1268.8936428807415,
+          1268.8936429527112,
+          5.671844949112778e-11
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_calibrated/MAE_by_actual_tier/Medium",
+          1543.8795932585535,
+          1543.879593235361,
+          1.5022265819065398e-11
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_calibrated/MAE_by_actual_tier/High",
+          4381.555366719967,
+          4381.555366965655,
+          5.6073069993419534e-11
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_calibrated/MAE_by_actual_tier/Low",
+          1451.6538889020005,
+          1451.6538889701449,
+          4.6942556899172736e-11
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_calibrated/MAE_misclassified",
+          14050.6861399153,
+          14050.686139817657,
+          6.949365334192156e-12
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_calibrated/MAE_by_sex/male",
+          2044.0641962060804,
+          2044.0641962636892,
+          2.818343903252923e-11
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_calibrated/MAE_by_sex/female",
+          2265.106562224782,
+          2265.106562287648,
+          2.775414359057855e-11
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_calibrated/abs_err_p99",
+          25142.266301258587,
+          25142.26630125859,
+          1.4469573917883452e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_calibrated/between_repetition_sd_of_customer_prediction",
+          280.58587409375025,
+          280.5858740749337,
+          6.706159369481683e-11
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/hard/abs_err_p90",
+          2824.4010618157763,
+          2824.401061815782,
+          2.0930864392620842e-15
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/hard/MAE_by_actual_tier/Medium",
+          1538.3723334677004,
+          1538.372333467701,
+          4.4340437713937733e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/hard/MAE_misclassified",
+          14741.772930334635,
+          14741.772930334633,
+          1.2339013849567997e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/hard/MAE_by_sex/male",
+          1699.92737327646,
+          1699.9273732764602,
+          1.337549350740728e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/hard/abs_err_p99",
+          26032.124908304,
+          26032.12490830399,
+          2.794991818690323e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/hard/between_repetition_sd_of_customer_prediction",
+          159.24518520839518,
+          159.24518520839527,
+          5.354330065278292e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_raw/abs_err_p90",
+          4088.3031374038196,
+          4088.303137403826,
+          1.5572384675108436e-15
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_raw/MAE_by_sex/male",
+          1959.7128430340758,
+          1959.712843034076,
+          1.160239757837207e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_raw/MAE_by_sex/female",
+          2132.225370065316,
+          2132.2253700653155,
+          2.1327358602460206e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/detail/weighted_raw/abs_err_p99",
+          25971.840162614913,
+          25971.840162614906,
+          2.801479436430839e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/CI95[0]",
+          207.31752648380748,
+          207.3175264838075,
+          1.3709265160764825e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/CI95[1]",
+          296.9561530998621,
+          296.95615309986215,
+          1.9142024257598862e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/MAE_diff_vs_hard",
+          251.69229527162184,
+          251.69229527162193,
+          3.387673357231512e-16
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/CI95[0]",
+          299.8377895863772,
+          299.837789665285,
+          2.6316835272195193e-10
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/CI95[1]",
+          420.4408421398507,
+          420.4408421962942,
+          1.342484358128735e-10
+        ],
+        [
+          "/probability_weighted/by_model/B_restricted/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/MAE_diff_vs_hard",
+          360.18724333988854,
+          360.1872434001128,
+          1.672025846405204e-10
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/detail/weighted_calibrated/abs_err_p90",
+          4399.092454220898,
+          4399.092454220903,
+          1.2404759089347275e-15
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/detail/weighted_calibrated/MAE_correctly_classified",
+          1268.4472446393358,
+          1268.447244639336,
+          1.7925355303829162e-16
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/detail/weighted_calibrated/MAE_by_sex/male",
+          2082.2680437589065,
+          2082.268043758907,
+          2.1839039995329084e-16
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/detail/weighted_calibrated/MAE_by_sex/female",
+          2228.90997088753,
+          2228.9099708875306,
+          2.0402230544349362e-16
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/detail/hard/abs_err_p90",
+          2723.097945670652,
+          2723.097945670646,
+          2.1709522314182058e-15
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/detail/hard/MAE_by_actual_tier/High",
+          3426.329694782271,
+          3426.3296947822723,
+          3.98164267360758e-16
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/detail/hard/between_repetition_sd_of_customer_prediction",
+          179.72169129933206,
+          179.72169129933187,
+          1.1070002990427425e-15
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/detail/weighted_raw/abs_err_p90",
+          4101.576836978425,
+          4101.576836978417,
+          1.7739415603740156e-15
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/detail/weighted_raw/MAE_correctly_classified",
+          1125.8436179764497,
+          1125.8436179764499,
+          2.0195848856158657e-16
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/CI95[0]",
+          213.8427954254817,
+          213.84279542548185,
+          6.645468081787255e-16
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/CI95[1]",
+          306.33631149686977,
+          306.33631149686994,
+          5.566766007893471e-16
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/weighted_vs_hard/Two-stage, weighted (raw tree prob.)/MAE_diff_vs_hard",
+          259.40465292788974,
+          259.4046529278899,
+          6.573908935620699e-16
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/CI95[0]",
+          307.5081749388013,
+          307.5081749388014,
+          3.697034647753394e-16
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/CI95[1]",
+          427.1334998764217,
+          427.1334998764219,
+          5.323246139884037e-16
+        ],
+        [
+          "/probability_weighted/by_model/A_analytical/weighted_vs_hard/Two-stage, weighted (calibrated prob.)/MAE_diff_vs_hard",
+          367.01933015848505,
+          367.0193301584852,
+          4.646356269812444e-16
+        ],
+        [
+          "/end_to_end_original_config/predicted_tier/MAE",
+          1534.7674289417614,
+          1534.7674289417616,
+          1.4814861923412633e-16
+        ],
+        [
+          "/end_to_end_original_config/MAE_correct",
+          799.3189467349147,
+          799.3189467349148,
+          1.4222962959405367e-16
+        ],
+        [
+          "/end_to_end_original_config/global/MAE",
+          6166.747028311802,
+          6166.747028311804,
+          2.9496741072640044e-16
+        ],
+        [
+          "/end_to_end_original_config/oracle_tier/MAE",
+          816.4757196570189,
+          816.475719657019,
+          1.3924092901301833e-16
+        ],
+        [
+          "/end_to_end_original_config/oracle_tier/RMSE",
+          1174.8130057276878,
+          1174.813005727688,
+          1.9354031180680973e-16
+        ],
+        [
+          "/categorical_audit/zodiac_sign/anova_F",
+          0.6094764886893306,
+          0.6094764886893305,
+          1.1102230246251565e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/by_sex/male/MAE_pct_of_actual",
+          8.73189107932447,
+          8.731891079324472,
+          2.0343323379357541e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(region)[T.west]/coef",
+          0.3806256609467077,
+          0.38062566094670763,
+          5.551115123125783e-17
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(region)[T.west]/p",
+          0.2639451897392401,
+          0.2639451897392403,
+          2.220446049250313e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(risk_tier)[T.Medium]/coef",
+          -0.4703440739033745,
+          -0.470344073903374,
+          4.996003610813204e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(risk_tier)[T.Medium]/p",
+          0.218664165224856,
+          0.21866416522485954,
+          3.552713678800501e-15
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/Intercept/coef",
+          -2.7031812540388525,
+          -2.7031812540388573,
+          1.8071231076539855e-15
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/Intercept/p",
+          0.021417278499377714,
+          0.02141727849938045,
+          2.7373936450914016e-15
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(region)[T.south]/coef",
+          0.41300643102520135,
+          0.4130064310252011,
+          2.220446049250313e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(region)[T.south]/p",
+          0.2210311518691247,
+          0.22103115186912514,
+          4.440892098500626e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(risk_tier)[T.Low]/coef",
+          -0.20495376530440967,
+          -0.20495376530440831,
+          1.3600232051658168e-15
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(risk_tier)[T.Low]/p",
+          0.70854747504369,
+          0.7085474750436956,
+          5.662137425588298e-15
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(smoker)[T.yes]/coef",
+          -0.3117290862188589,
+          -0.3117290862188583,
+          6.106226635438361e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(smoker)[T.yes]/p",
+          0.3874152316598899,
+          0.38741523165989333,
+          3.4416913763379853e-15
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/age/coef",
+          0.0035721161098409716,
+          0.003572116109840987,
+          1.5612511283791264e-17
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/age/p",
+          0.7390957723524322,
+          0.7390957723524347,
+          2.55351295663786e-15
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(region)[T.north]/coef",
+          0.31991377817584893,
+          0.3199137781758488,
+          1.1102230246251565e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(region)[T.north]/p",
+          0.3518476656976143,
+          0.3518476656976147,
+          4.440892098500626e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(sex)[T.male]/coef",
+          -0.1643292354748296,
+          -0.16432923547482992,
+          3.0531133177191805e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/C(sex)[T.male]/p",
+          0.4778200669291137,
+          0.47782006692911294,
+          7.771561172376096e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/bmi/coef",
+          0.003909831033695424,
+          0.003909831033695564,
+          1.3964523981613297e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_terms/bmi/p",
+          0.8653271512411201,
+          0.8653271512411176,
+          2.55351295663786e-15
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_male_coef",
+          -0.1643292354748296,
+          -0.16432923547482992,
+          3.0531133177191805e-16
+        ],
+        [
+          "/sex_error_analysis/B_restricted/adjusted_logit_male_p",
+          0.4778200669291137,
+          0.47782006692911294,
+          7.771561172376096e-16
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(region)[T.west]/coef",
+          0.3806256609467077,
+          0.38062566094670763,
+          5.551115123125783e-17
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(region)[T.west]/p",
+          0.2639451897392401,
+          0.2639451897392403,
+          2.220446049250313e-16
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(risk_tier)[T.Medium]/coef",
+          -0.4703440739033745,
+          -0.470344073903374,
+          4.996003610813204e-16
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(risk_tier)[T.Medium]/p",
+          0.218664165224856,
+          0.21866416522485954,
+          3.552713678800501e-15
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/Intercept/coef",
+          -2.7031812540388525,
+          -2.7031812540388573,
+          1.8071231076539855e-15
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/Intercept/p",
+          0.021417278499377714,
+          0.02141727849938045,
+          2.7373936450914016e-15
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(region)[T.south]/coef",
+          0.41300643102520135,
+          0.4130064310252011,
+          2.220446049250313e-16
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(region)[T.south]/p",
+          0.2210311518691247,
+          0.22103115186912514,
+          4.440892098500626e-16
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(risk_tier)[T.Low]/coef",
+          -0.20495376530440967,
+          -0.20495376530440831,
+          1.3600232051658168e-15
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(risk_tier)[T.Low]/p",
+          0.70854747504369,
+          0.7085474750436956,
+          5.662137425588298e-15
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(smoker)[T.yes]/coef",
+          -0.3117290862188589,
+          -0.3117290862188583,
+          6.106226635438361e-16
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(smoker)[T.yes]/p",
+          0.3874152316598899,
+          0.38741523165989333,
+          3.4416913763379853e-15
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/age/coef",
+          0.0035721161098409716,
+          0.003572116109840987,
+          1.5612511283791264e-17
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/age/p",
+          0.7390957723524322,
+          0.7390957723524347,
+          2.55351295663786e-15
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(region)[T.north]/coef",
+          0.31991377817584893,
+          0.3199137781758488,
+          1.1102230246251565e-16
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(region)[T.north]/p",
+          0.3518476656976143,
+          0.3518476656976147,
+          4.440892098500626e-16
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(sex)[T.male]/coef",
+          -0.1643292354748296,
+          -0.16432923547482992,
+          3.0531133177191805e-16
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/C(sex)[T.male]/p",
+          0.4778200669291137,
+          0.47782006692911294,
+          7.771561172376096e-16
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/bmi/coef",
+          0.003909831033695424,
+          0.003909831033695564,
+          1.3964523981613297e-16
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_terms/bmi/p",
+          0.8653271512411201,
+          0.8653271512411176,
+          2.55351295663786e-15
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_male_coef",
+          -0.1643292354748296,
+          -0.16432923547482992,
+          3.0531133177191805e-16
+        ],
+        [
+          "/sex_error_analysis/A_analytical/adjusted_logit_male_p",
+          0.4778200669291137,
+          0.47782006692911294,
+          7.771561172376096e-16
+        ],
+        [
+          "/prediction_interval/by_smoker/yes/mean_width",
+          4543.242500169036,
+          4543.242500169034,
+          4.0037251004721385e-16
+        ],
+        [
+          "/prediction_interval/by_smoker/no/mean_width",
+          2483.7317772522165,
+          2483.731777252216,
+          1.830903622731585e-16
+        ],
+        [
+          "/prediction_interval/by_premium_quintile/Q2/mean_width",
+          2422.34460252915,
+          2422.3446025291505,
+          1.8773024713810999e-16
+        ],
+        [
+          "/prediction_interval/by_premium_quintile/Q1 lowest/mean_width",
+          1683.370863286832,
+          1683.3708632868322,
+          1.3507045916149347e-16
+        ],
+        [
+          "/prediction_interval/by_premium_quintile/Q5 highest/mean_width",
+          5768.7470022272655,
+          5768.747002227265,
+          1.576589684764785e-16
+        ],
+        [
+          "/prediction_interval/by_predicted_tier/Medium/mean_width",
+          2708.647796953169,
+          2708.6477969531697,
+          3.357744416959548e-16
+        ],
+        [
+          "/prediction_interval/by_predicted_tier/High/mean_width",
+          5767.773029746373,
+          5767.773029746371,
+          3.1537118297906445e-16
+        ],
+        [
+          "/prediction_interval/by_predicted_tier/Low/mean_width",
+          1682.2611694553013,
+          1682.2611694553016,
+          1.351595576071302e-16
+        ],
+        [
+          "/prediction_interval/width/max",
+          6730.8037278206175,
+          6730.803727820639,
+          3.2429816297166007e-15
+        ],
+        [
+          "/prediction_interval/width/median",
+          2713.86343508949,
+          2713.8634350894863,
+          1.3405165344923666e-15
+        ],
+        [
+          "/redundancy/age_vs_dob_corr",
+          0.999323416192693,
+          0.9993234161926929,
+          1.1102230246251565e-16
+        ],
+        [
+          "/redundancy/bmi_vs_weight_corr",
+          0.9865252743425323,
+          0.9865252743425321,
+          2.220446049250313e-16
+        ],
+        [
+          "/global_model/intercept",
+          -26217.75338263939,
+          -26217.75338263938,
+          2.775202553778444e-16
+        ],
+        [
+          "/global_model/MAE",
+          6166.747028311802,
+          6166.747028311804,
+          2.9496741072640044e-16
+        ],
+        [
+          "/global_model/cv_R2_std",
+          0.03107595754255788,
+          0.031075957542557816,
+          6.245004513516506e-17
+        ],
+        [
+          "/model_A_vs_B/comparison/MAE_pct_change_CI95[0]",
+          -0.40553776155506843,
+          -0.405537761555093,
+          2.4591439995447217e-14
+        ],
+        [
+          "/model_A_vs_B/comparison/MAE_pct_change_CI95[1]",
+          1.0825693672744179,
+          1.0825693672744328,
+          1.3742295856230307e-14
+        ],
+        [
+          "/model_A_vs_B/comparison/MAE_pct_change_B_vs_A",
+          0.3155378547794685,
+          0.3155378547794463,
+          2.220446049250313e-14
+        ],
+        [
+          "/model_A_vs_B/comparison/MAE_diff_B_minus_A",
+          5.642457613584156,
+          5.6424576135837015,
+          8.059384439001628e-14
+        ],
+        [
+          "/model_A_vs_B/B_restricted/MAE/max",
+          1847.566955611438,
+          1847.5669556114385,
+          2.461330830286305e-16
+        ],
+        [
+          "/model_A_vs_B/B_restricted/MAE/sd",
+          37.40927685966236,
+          37.40927685966243,
+          1.7094381818260623e-15
+        ],
+        [
+          "/model_A_vs_B/B_restricted/RMSE/sd",
+          108.28496120312728,
+          108.28496120312718,
+          9.186500313724188e-16
+        ],
+        [
+          "/model_A_vs_B/B_restricted/RMSE/min",
+          4624.751719550033,
+          4624.751719550034,
+          1.966580601350461e-16
+        ],
+        [
+          "/model_A_vs_B/B_restricted/R2/sd",
+          0.0050691880629381,
+          0.005069188062938089,
+          1.0408340855860843e-17
+        ],
+        [
+          "/model_A_vs_B/B_restricted/improvement_vs_flat/rep_improvement_pct/sd",
+          0.5922383367512495,
+          0.5922383367512517,
+          2.220446049250313e-15
+        ],
+        [
+          "/model_A_vs_B/B_restricted/improvement_vs_flat/rep_improvement_pct/min",
+          70.17028887782979,
+          70.17028887782978,
+          2.025195412825485e-16
+        ],
+        [
+          "/model_A_vs_B/B_restricted/improvement_vs_flat/improvement_pct_point",
+          70.97816939654399,
+          70.978169396544,
+          2.0021444390609976e-16
+        ],
+        [
+          "/model_A_vs_B/B_restricted/improvement_vs_flat/MAE_mean",
+          1793.845529960496,
+          1793.8455299604955,
+          2.5350418600228e-16
+        ],
+        [
+          "/model_A_vs_B/B_restricted/improvement_vs_flat/improvement_pct_CI95[0]",
+          67.40749582149729,
+          67.4074958214973,
+          2.108200956290375e-16
+        ],
+        [
+          "/model_A_vs_B/B_restricted/improvement_vs_flat/flat_MAE_mean",
+          6181.021295558383,
+          6181.021295558384,
+          1.4714311086850348e-16
+        ],
+        [
+          "/model_A_vs_B/A_analytical/MAE/max",
+          1844.318056665257,
+          1844.3180566652566,
+          2.4656666416241706e-16
+        ],
+        [
+          "/model_A_vs_B/A_analytical/MAE/sd",
+          39.085433609854206,
+          39.08543360985409,
+          2.9086753611696746e-15
+        ],
+        [
+          "/model_A_vs_B/A_analytical/MAE/min",
+          1742.2103974522345,
+          1742.2103974522347,
+          1.305087352111649e-16
+        ],
+        [
+          "/model_A_vs_B/A_analytical/RMSE/max",
+          4912.0511841748,
+          4912.051184174799,
+          1.8515578679290956e-16
+        ],
+        [
+          "/model_A_vs_B/A_analytical/RMSE/sd",
+          109.79171893778526,
+          109.79171893778495,
+          2.8475627010777055e-15
+        ],
+        [
+          "/model_A_vs_B/A_analytical/RMSE/min",
+          4628.443762054511,
+          4628.443762054512,
+          1.9650118885083188e-16
+        ],
+        [
+          "/model_A_vs_B/A_analytical/RMSE/mean",
+          4743.022910594539,
+          4743.022910594538,
+          1.917542290890859e-16
+        ],
+        [
+          "/model_A_vs_B/A_analytical/improvement_vs_flat/rep_improvement_pct/max",
+          71.89633484787457,
+          71.89633484787456,
+          1.976575682928865e-16
+        ],
+        [
+          "/model_A_vs_B/A_analytical/improvement_vs_flat/rep_improvement_pct/sd",
+          0.6067115183612356,
+          0.6067115183612338,
+          1.7763568394002505e-15
+        ],
+        [
+          "/model_A_vs_B/A_analytical/improvement_vs_flat/rep_improvement_pct/mean",
+          71.14900179969277,
+          71.14900179969275,
+          1.997337187556069e-16
+        ],
+        [
+          "/model_A_vs_B/A_analytical/improvement_vs_flat/improvement_pct_CI95[1]",
+          74.44735115234896,
+          74.44735115234894,
+          1.9088462511071657e-16
+        ],
+        [
+          "/model_A_vs_B/A_analytical/improvement_vs_flat/MAE_CI95[1]",
+          2045.789910206429,
+          2045.7899102064282,
+          4.445689644061037e-16
+        ]
+      ]
+    },
+    "consistency": {
+      "summary": {
+        "README.md": {
+          "headline_present": true,
+          "unqualified_stale": 0,
+          "recommended_model_named": true
+        },
+        "CHANGELOG.md (current revision)": {
+          "headline_present": true,
+          "unqualified_stale": 0,
+          "recommended_model_named": true
+        },
+        "Notebook (markdown)": {
+          "headline_present": true,
+          "unqualified_stale": 0,
+          "recommended_model_named": true
+        },
+        "Final report": {
+          "headline_present": true,
+          "unqualified_stale": 0,
+          "recommended_model_named": true
+        },
+        "Executive brief": {
+          "headline_present": true,
+          "unqualified_stale": 0,
+          "recommended_model_named": true
+        },
+        "Model card": {
+          "headline_present": true,
+          "unqualified_stale": 0,
+          "recommended_model_named": true
+        }
+      },
+      "findings": []
+    },
+    "clean_install": {
+      "install": {
+        "ok": true,
+        "seconds": 14
+      },
+      "pytest": "24 passed in 15.22s",
+      "browser_tabs_ok": {
+        "Overview": true,
+        "Portfolio": true,
+        "Health Score": true,
+        "Premiums": true,
+        "Stage 1 \u00b7 Classify": true,
+        "Stage 2 \u00b7 Price": true,
+        "Model diagnostics": true,
+        "Quote calculator": true
+      },
+      "js_errors": []
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "build_timestamp_utc": "2026-11-06T08:56:03Z",
+  "build_id": "e03ec86e02a3",
+  "python_version": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v242-x86_64-with-glibc2.39",
+  "library_versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "joblib": "1.6.0"
+  },
+  "random_state": 42,
+  "reference_date": "2026-06-30",
+  "split": {
+    "n_train": 960,
+    "n_test": 240,
+    "test_size": 0.2,
+    "stratified_on": "risk_tier",
+    "random_state": 42
+  },
+  "cross_validation": {
+    "single_split_selection": "StratifiedKFold(5, shuffle, seed 42) on the training partition",
+    "repeated_nested": "RepeatedStratifiedKFold(5 folds x 10 repeats, seed 42) outer; inner StratifiedKFold(4) for depth x leaf and Platt calibration; inner StratifiedKFold(5) cross-fit for interval residuals",
+    "bootstrap": "customer-level percentile bootstrap, 5000 resamples, seed 42"
+  },
+  "targets": {
+    "stage1": "risk_tier",
+    "stage2": "annual_charge"
+  },
+  "feature_sets": {
+    "A_analytical": [
+      "age",
+      "bmi",
+      "children",
+      "exercise_freq",
+      "sex",
+      "smoker",
+      "region"
+    ],
+    "B_restricted": [
+      "age",
+      "bmi",
+      "children",
+      "exercise_freq",
+      "smoker"
+    ]
+  },
+  "recommended_model": "B_restricted",
+  "pricing_mode": "hard",
+  "deployed_stage1": {
+    "A_analytical": {
+      "depth": 4,
+      "min_leaf": 20
+    },
+    "B_restricted": {
+      "depth": 4,
+      "min_leaf": 20
+    }
+  },
+  "selected_alphas": {
+    "global_ridge": 10,
+    "global_lasso": 100,
+    "Low_ridge": 1,
+    "Medium_ridge": 0.1,
+    "High_ridge": 1,
+    "Low_lasso": 10,
+    "Medium_lasso": 10,
+    "High_lasso": 100
+  },
+  "premium": {
+    "primary_basis": "cost_markup",
+    "formula": "premium = predicted claim cost x (1 + 0.15 + 0.08) = cost x 1.23",
+    "expense_loading": 0.15,
+    "profit_loading": 0.08,
+    "multiplier": 1.23,
+    "sensitivity_basis": "gross_premium: cost / (1 - 0.15 - 0.08) = cost / 0.77",
+    "sensitivity_multiplier_equiv": 1.2987,
+    "sensitivity_pct_higher": 5.59,
+    "currency": "USD",
+    "rounding_dp": 2,
+    "pricing_mode": "hard",
+    "recommended_model": "B_restricted",
+    "status": "Academic estimated premium. Not a commercial quote, not actuarially certified, not regulator-reviewed."
+  },
+  "schemas": {
+    "1_raw": {
+      "rows": 1203,
+      "cols": 17
+    },
+    "2_cleaned": {
+      "rows": 1200,
+      "cols": 17
+    },
+    "3_engineered": {
+      "rows": 1200,
+      "cols": 28
+    },
+    "4_modelling": {
+      "rows": 1200,
+      "cols": 11
+    },
+    "5_enriched": {
+      "rows": 1200,
+      "cols": 37
+    }
+  },
+  "artefact_sha256_16": {
+    "data/healthwise.csv": "8a3260f7f0f35d53",
+    "data/healthwise_cleaned.csv": "9087baf710f822b0",
+    "data/healthwise_engineered.csv": "c42eccff67c748e0",
+    "data/healthwise_enriched.csv": "9eac291760b8c63d",
+    "data/data_dictionary.csv": "538ac56072c31f5e",
+    "data/test_customers.csv": "a1fac0449cee7243",
+    "models/healthwise_model.joblib": "2510f5235f75f7de",
+    "models/healthwise_model_restricted.joblib": "c8862d09075ccb68",
+    "models/model_metadata.json": "52cca47e216581f0",
+    "results/confidence_calibration.json": "13dd4903ac0ca1e6",
+    "results/individual_premium_results.csv": "7224ebdcbee5693a",
+    "results/model_comparison.csv": "c84fbe2235186bc9",
+    "results/repeated_cv_results.csv": "ee5eadec4307128e",
+    "results/repeated_cv_repetitions.csv": "834d20a45438d719",
+    "results/repeated_cv_predictions.csv.gz": "77bdfdd0c4cddffa",
+    "results/monotonicity_violations_original_config.csv": "1b9406ab3de4c0bf",
+    "healthwise_core.py": "240bcacc5b47b4dc",
+    "run_pipeline.py": "54fdadbc8e940795",
+    "app.py": "480b19b2ea6966c3",
+    "hw_theme.py": "2739c005e65598f5"
+  }
+}

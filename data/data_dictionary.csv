@@ -1,0 +1,44 @@
+field,role,status,in_raw,in_cleaned,in_engineered,in_model_A,in_model_B,in_enriched,description,dtype_in_enriched
+customer_id,Identifier,Raw,True,True,True,False,False,True,Pseudonymous customer reference (not a predictor),str
+age,Modelling feature (Models A and B),Raw,True,True,True,True,True,True,Age in years as supplied (year-difference convention; see age_dob_diff),int64
+sex,Modelling feature (Model A only),Transformed (labels standardised),True,True,True,True,False,True,male / female,str
+bmi,Modelling feature (Models A and B),Transformed (imputed),True,True,True,True,True,True,Body Mass Index; missing values median-imputed in cleaning,float64
+weight_kg,Dropped from modelling,Raw,True,True,True,False,False,True,"Weight in kg; redundant with bmi (r = 0.987), not a predictor",float64
+children,Modelling feature (Models A and B),Raw,True,True,True,True,True,True,Number of dependents,int64
+smoker,Modelling feature (Models A and B),Transformed (labels standardised),True,True,True,True,True,True,yes / no,str
+region,Modelling feature (Model A only),Transformed (labels standardised),True,True,True,True,False,True,north / south / east / west,str
+exercise_freq,Modelling feature (Models A and B),Transformed (imputed),True,True,True,True,True,True,Workouts per week 0-7; missing values median-imputed,float64
+date_of_birth,Dropped from modelling,Raw,True,True,True,False,False,False,"Date of birth; redundant with age, used only for the age audit",
+favorite_color,Dropped from modelling,Transformed (labels standardised),True,True,True,False,False,False,Irrelevant to medical cost; dropped,
+zodiac_sign,Dropped from modelling,Transformed (labels standardised),True,True,True,False,False,False,Irrelevant to medical cost; dropped (ANOVA p = 0.82),
+lucky_number,Dropped from modelling,Raw,True,True,True,False,False,False,Irrelevant to medical cost; dropped,
+preferred_contact,Dropped from modelling,Transformed (labels standardised),True,True,True,False,False,False,"Servicing channel, not a risk factor; dropped",
+marketing_opt_in,Dropped from modelling,Transformed (labels standardised),True,True,True,False,False,False,"Marketing consent, not a risk factor; dropped",
+annual_charge,Target,Raw,True,True,True,False,False,True,Observed annual medical claim cost (Stage-2 target),float64
+risk_tier,Target,Transformed (labels standardised),True,True,True,False,False,True,Observed risk tier (Stage-1 target); never used at prediction time,category
+age_from_dob,Derived (descriptive),Derived,False,False,True,False,False,True,Exact age on REFERENCE_DATE from date_of_birth (audit column),int64
+age_dob_diff,Derived (descriptive),Derived,False,False,True,False,False,True,Stored age minus exact age (audit column; 0 or 1),int64
+health_score,Derived (descriptive),Derived,False,False,True,False,False,True,"Descriptive Health Score = SUM(metric score x weight), 0-100, higher = healthier; NOT a model input",float64
+smoker_score,Derived (descriptive),Derived,False,False,True,False,False,True,Health metric score 0-100 (100 = non-smoker),float64
+age_score,Derived (descriptive),Derived,False,False,True,False,False,True,Health metric score 0-100 (100 = age 18),float64
+bmi_score,Derived (descriptive),Derived,False,False,True,False,False,True,Health metric score 0-100 (100 = WHO healthy band),float64
+exercise_score,Derived (descriptive),Derived,False,False,True,False,False,True,Health metric score 0-100 (100 = 7 workouts/week),float64
+health_band,Derived (descriptive),Derived,False,False,True,False,False,True,Poor / Fair / Good / Excellent band over health_score,category
+age_group,Derived (descriptive),Derived,False,False,True,False,False,True,Age reporting band,category
+bmi_category,Derived (descriptive),Derived,False,False,True,False,False,True,WHO BMI category,category
+is_smoker,Derived (descriptive),Derived,False,False,True,False,False,True,Binary smoker flag for grouping,int64
+oof_predicted_tier,Prediction output,Derived,False,False,False,False,False,True,Out-of-fold predicted tier (recommended model; model never saw this customer),str
+oof_tier_confidence,Prediction output,Derived,False,False,False,False,False,True,Leaf purity of the out-of-fold tree for the predicted tier,float64
+oof_predicted_cost,Prediction output,Derived,False,False,False,False,False,True,Out-of-fold predicted annual claim cost (final pricing mode),float64
+oof_interval_low,Prediction output,Derived,False,False,False,False,False,True,"Lower bound, estimated 80% prediction interval for the claim cost (out-of-fold)",float64
+oof_interval_high,Prediction output,Derived,False,False,False,False,False,True,"Upper bound, estimated 80% prediction interval for the claim cost (out-of-fold)",float64
+oof_estimated_premium,Prediction output,Derived,False,False,False,False,False,True,Out-of-fold estimated premium = oof_predicted_cost x 1.23,float64
+oof_premium_grossup_scenario,Prediction output,Derived,False,False,False,False,False,True,Sensitivity only: oof_predicted_cost / 0.77,float64
+deployment_predicted_tier,Prediction output,Derived,False,False,False,False,False,True,Tier from the saved deployment model (fitted on all rows; in-sample here),str
+deployment_predicted_cost,Prediction output,Derived,False,False,False,False,False,True,Cost from the saved deployment model (in-sample here),float64
+deployment_estimated_premium,Prediction output,Derived,False,False,False,False,False,True,Premium from the saved deployment model (in-sample here),float64
+tier_agreement,Prediction output,Derived,False,False,False,False,False,True,match / differs: observed tier vs out-of-fold predicted tier,str
+stage1_rule,Prediction output,Derived,False,False,False,False,False,True,Decision path of the Stage-1 tree that chose the predicted tier,str
+model_drivers,Prediction output,Derived,False,False,False,False,False,True,"Top Stage-2 attributions (exact additive, USD vs tier average)",str
+profile_indicators,Prediction output,Derived,False,False,False,False,False,True,RULE-BASED profile indicators (fixed thresholds; not model output),str
+premium_explanation,Prediction output,Derived,False,False,False,False,False,True,Plain-English explanation written from the predicted tier and the model attributions,str
